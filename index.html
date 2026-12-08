@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#003366">
+    <meta name="description" content="Gida-Gida AI Safety & Civic Literacy PWA - Offline & Online Verification Tool in Hausa and English for Kusada, Katsina State.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>Gida-Gida AI Safety PWA</title>
+    <style>
+        :root {
+            --primary: #003366;
+            --secondary: #2B6CB0;
+            --success: #276749;
+            --warning: #DD6B20;
+            --danger: #C53030;
+            --bg: #F7FAFC;
+            --card-bg: #FFFFFF;
+            --text: #2D3748;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 18px 14px;
+            text-align: center;
+            border-bottom: 4px solid var(--secondary);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.3rem;
+            letter-spacing: 0.4px;
+        }
+        header p {
+            margin: 4px 0 0 0;
+            font-size: 0.85rem;
+            opacity: 0.92;
+        }
+        .status-row {
+            margin-top: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+        }
+        .badge-offline {
+            background: #2F855A;
+        }
+        .badge-net {
+            background: #2B6CB0;
+        }
+        .install-banner {
+            display: none;
+            background: #EBF8FF;
+            border: 1px solid #90CDF4;
+            color: #1A365D;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            text-align: center;
+        }
+        .install-btn {
+            background: #003366;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .container {
+            max-width: 640px;
+            margin: 12px auto;
+            padding: 0 12px;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 12px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 11px 6px;
+            background: #E2E8F0;
+            border: none;
+            font-weight: bold;
+            color: var(--primary);
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 16px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            border: 1px solid #E2E8F0;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .wizard-step {
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #E2E8F0;
+        }
+        .wizard-step h3 {
+            color: var(--secondary);
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+        }
+        .wizard-step p {
+            margin: 0 0 8px 0;
+            font-size: 0.85rem;
+            color: #4A5568;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 10px;
+            background: #F8FAFC;
+            border: 1px solid #CBD5E0;
+            border-radius: 8px;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.25);
+        }
+        .btn-action {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 13px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .btn-online {
+            background-color: #276749;
+            color: white;
+            border: none;
+            padding: 11px;
+            font-size: 0.92rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+        }
+        .result-box {
+            display: none;
+            padding: 14px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 500;
+            font-size: 0.93rem;
+        }
+        .result-fake {
+            background-color: #FFF5F5;
+            border-left: 6px solid var(--danger);
+            color: var(--danger);
+        }
+        .result-real {
+            background-color: #F0FFF4;
+            border-left: 6px solid var(--success);
+            color: var(--success);
+        }
+        .result-phishing {
+            background-color: #FFFAF0;
+            border-left: 6px solid var(--warning);
+            color: var(--warning);
+        }
+        .tip-card {
+            background: #EDF2F7;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--secondary);
+            font-size: 0.88rem;
+        }
+        .tip-card h4 {
+            margin: 0 0 4px 0;
+            color: var(--primary);
+        }
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            border: 2px solid #CBD5E0;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.8rem;
+            color: #718096;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>GIDA-GIDA AI SAFETY PWA</h1>
+    <p>Binciken Gaskiyar Labarai & Tsaron AI (Kusada, Katsina State)</p>
+    <div class="status-row">
+        <span class="badge badge-offline">⚡ OFFLINE READY (SERVICE WORKER)</span>
+        <span id="netStatus" class="badge badge-net">CHECKING NETWORK...</span>
+    </div>
+</header>
+
+<div class="container">
+
+    <div id="installBanner" class="install-banner">
+        <strong>Sanya Manhajar Gida-Gida A Wayarka (Install PWA)</strong><br>
+        <button id="installBtn" class="install-btn">Sanya Yanzu (Install App)</button>
+    </div>
+
+    <div class="nav-tabs">
+        <button id="tab-btn-wizard" class="tab-btn active" onclick="openTab('wizard')">🔍 Bincike</button>
+        <button id="tab-btn-database" class="tab-btn" onclick="openTab('database')">📚 Dali'ai</button>
+        <button id="tab-btn-privacy" class="tab-btn" onclick="openTab('privacy')">🔒 Tsaro</button>
+    </div>
+
+    <!-- TAB 1: VERIFICATION WIZARD -->
+    <div id="wizard" class="tab-content active">
+        <h2 style="font-size:1.1rem; margin-top:0;">Gwada Sakon WhatsApp / Hoto / Murya</h2>
+        <p style="font-size:0.85rem; color:#4A5568;">Zabi amsoshin da keda bayani a kansu domin samun hukuncin bincike:</p>
+
+        <form id="verifierForm">
+            <div class="wizard-step">
+                <h3>1. MADOGARA (Source Check)</h3>
+                <p>Daga ina sakon ya fito?</p>
+                <label><input type="radio" name="source" value="official"> Daga shafin gwamnati / WAEC / Sanannen gidan jarida.</label>
+                <label><input type="radio" name="source" value="unknown"> An tura shi a matsayin "Forwarded many times" ko daga bakon lamba.</label>
+                <label><input type="radio" name="source" value="social"> Daga rukunin WhatsApp ba tare da sunan marubuci ba.</label>
+            </div>
+
+            <div class="wizard-step">
+                <h3>2. SHAIDA (Evidence Check)</h3>
+                <p>Mene ne siffar labarin ko hoton?</p>
+                <label><input type="radio" name="evidence" value="glitch"> Hoton yana da yatsu 6 / rubutu a bace / muryar bogi (AI Fake).</label>
+                <label><input type="radio" name="evidence" value="link"> Mahada ta bogi (.xyz / .top) mai alkawarin kudi ko data kyauta.</label>
+                <label><input type="radio" name="evidence" value="verified"> Gidajen jarida na gaskiya sun tabbatar da labarin.</label>
+            </div>
+
+            <div class="wizard-step">
+                <h3>3. DAKATA (Urgency Check)</h3>
+                <p>Shin sakon yana tilasta tura shi da sauri?</p>
+                <label><input type="radio" name="urgency" value="high"> E, yana cewa "Tura zuwa rukunai 10 nan take!"</label>
+                <label><input type="radio" name="urgency" value="normal"> A'a, sanarwa ce ta yau da kullum ba tare da barazana ba.</label>
+            </div>
+
+            <button type="button" class="btn-action" onclick="evaluateVerification()">BINCIKA MANI (OFFLINE CHECK)</button>
+        </form>
+
+        <div style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0;">
+            <h3 style="margin:0 0 6px 0; font-size:0.98rem; color:#003366;">Bincike A Intanet Idan Kana Da Data (Online Fact-Check)</h3>
+            <input type="text" id="onlineQuery" class="search-box" placeholder="Rubuta taken labari ko kalma don bincike a yanar gizo...">
+            <button type="button" class="btn-online" onclick="searchOnlineFactCheck()">🌐 BINCIKA A YANAR GIZO (ONLINE SEARCH)</button>
+            <p id="onlineHint" style="font-size:0.8rem; color:#4A5568; margin-top:6px;"></p>
+        </div>
+
+        <div id="resultBox" class="result-box">
+            <h3 id="resultTitle" style="margin-top:0;"></h3>
+            <p id="resultText"></p>
+            <div id="resultAction" style="margin-top:10px; font-weight:bold;"></div>
+        </div>
+    </div>
+
+    <!-- TAB 2: OFFLINE DATABASE -->
+    <div id="database" class="tab-content">
+        <h2 style="font-size:1.1rem; margin-top:0;">Dali'an Kariya & Labaran Bogi</h2>
+        <input type="text" id="searchInput" class="search-box" onkeyup="searchTips()" placeholder="Bincika darasi (misali: data, WAEC, hoto, magani)...">
+
+        <div id="tipsContainer">
+            <div class="tip-card">
+                <h4>1. Maganin Bogi A Muryar WhatsApp</h4>
+                <p><strong>Matsala:</strong> Muryar da ke cewa ruwan tsami da citta yana maganin zazzabi ba tare da gwajin asibiti ba.</p>
+                <p><strong>Hukunci:</strong> LABARIN BOGI NE. Kada ka tura. Tuntubi asibiti.</p>
+            </div>
+            <div class="tip-card">
+                <h4>2. Hotunan Bogi Na AI (Synthetic Laptops)</h4>
+                <p><strong>Matsala:</strong> Hoton dan siyasa yana raba komfuta inda dalibai ke da yatsu 6.</p>
+                <p><strong>Hukunci:</strong> FASAHA TA AI CE TA KIRKIRA. Lura da yatsu 6 ko rubutun bace.</p>
+            </div>
+            <div class="tip-card">
+                <h4>3. Yaudarar Kyautar Data (.xyz Link Scam)</h4>
+                <p><strong>Matsala:</strong> SMS ke cewa "Ma'aikatar Ilimi na raba 50GB data kyauta. Danna freedata.xyz".</p>
+                <p><strong>Hukunci:</strong> YAUDARA CE (PHISHING). Gwamnati ba ta amfani da (.xyz).</p>
+            </div>
+            <div class="tip-card">
+                <h4>4. Jadawalin WAEC (Authentic WAEC Notice)</h4>
+                <p><strong>Matsala:</strong> Sanarwar jadawalin WAEC a shafin (waecdirect.org).</p>
+                <p><strong>Hukunci:</strong> INGANNTACCE NE (REAL). Safe to use.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 3: PRIVACY GUIDE -->
+    <div id="privacy" class="tab-content">
+        <h2 style="font-size:1.1rem; margin-top:0;">Dokokin Tsaron Bayanan Sirri</h2>
+        <ul style="padding-left:18px; font-size:0.88rem;">
+            <li><strong>Lambar Sirri (Password):</strong> Kada ka bawa kowa lambar sirrinka ko NIN.</li>
+            <li><strong>Mahada (Links):</strong> Kada ka danna kowace mahada mai ban tsoro ko garabasa.</li>
+            <li><strong>Bayanan Gida:</strong> Kada ka wallafa lambar wayar iyaye a fili.</li>
+            <li><strong>AI a Karatu:</strong> Yi amfani da AI domin fahimta, amma kada ka kwafi aiki ka ce naka ne.</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    <p>Gida-Gida AI Safety & Civic Literacy Initiative &copy; 2026 | Kusada LGA, Katsina State</p>
+    <p>Sadarwa: Ahmad Sani Kusada (+234 703 671 2004) | Dr. Gaddafi Sani | Uzairu Hussaini Bako</p>
+</footer>
+
+<script>
+    function openTab(tabId) {
+        let contents = document.querySelectorAll('.tab-content');
+        let buttons = document.querySelectorAll('.tab-btn');
+        contents.forEach(c => c.classList.remove('active'));
+        buttons.forEach(b => b.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        let activeBtn = document.getElementById('tab-btn-' + tabId);
+        if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    function updateNetBadge() {
+        const badge = document.getElementById('netStatus');
+        if (navigator.onLine) {
+            badge.textContent = '🌐 ONLINE (LIVE SEARCH READY)';
+            badge.style.background = '#2B6CB0';
+        } else {
+            badge.textContent = '📴 OFFLINE MODE (NO DATA)';
+            badge.style.background = '#4A5568';
+        }
+    }
+    window.addEventListener('online', updateNetBadge);
+    window.addEventListener('offline', updateNetBadge);
+    updateNetBadge();
+
+    function searchOnlineFactCheck() {
+        const q = document.getElementById('onlineQuery').value.trim();
+        const hint = document.getElementById('onlineHint');
+        if (!q) {
+            hint.textContent = 'Da fatan za a rubuta kalma ko taken labari tukuna.';
+            return;
+        }
+        if (!navigator.onLine) {
+            hint.textContent = 'Babu intanet a halin yanzu. Yi amfani da BINCIKA MANI (Offline Check) ko tabbatarwa a shafin Dali'ai.';
+            return;
+        }
+        const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' fact check OR fake news');
+        hint.innerHTML = 'Ana bude bincike a sabon shafi: <a href="' + searchUrl + '" target="_blank" rel="noopener">Danna nan idan bai bude ba</a>';
+        window.open(searchUrl, '_blank', 'noopener');
+    }
+
+    function evaluateVerification() {
+        let source = document.querySelector('input[name="source"]:checked');
+        let evidence = document.querySelector('input[name="evidence"]:checked');
+        let urgency = document.querySelector('input[name="urgency"]:checked');
+
+        let resBox = document.getElementById('resultBox');
+        let resTitle = document.getElementById('resultTitle');
+        let resText = document.getElementById('resultText');
+        let resAction = document.getElementById('resultAction');
+
+        resBox.style.display = 'block';
+
+        if (!source && !evidence && !urgency) {
+            resBox.className = 'result-box result-phishing';
+            resTitle.innerText = '⚠️ SHIGAR DA AMSA / PLEASE SELECT AN OPTION';
+            resText.innerText = 'Zabi akalla amsa guda daya daga tambayoyin sama domin samun gwajin bincike.';
+            resAction.innerText = 'ABIN DA ZAKAI: Shigar da amsa sannan ka danna BINCIKA MANI kuma.';
+            return;
+        }
+
+        let isFake = false;
+        let isPhishing = false;
+        let isAiFake = false;
+
+        if (evidence && evidence.value === 'link') isPhishing = true;
+        if (evidence && evidence.value === 'glitch') isAiFake = true;
+        if (source && (source.value === 'unknown' || source.value === 'social')) isFake = true;
+        if (urgency && urgency.value === 'high') isFake = true;
+
+        if (isPhishing) {
+            resBox.className = 'result-box result-phishing';
+            resTitle.innerText = '⚠️ HUKUNCI: YAUDARA CE DA KATAREWA (PHISHING SCAM)';
+            resText.innerText = 'Sakon yana sanye da mahada ta bogi (.xyz) da nufin sace bayananka na sirri ko katin shaida (NIN).';
+            resAction.innerText = 'ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan naka.';
+        } else if (isAiFake) {
+            resBox.className = 'result-box result-fake';
+            resTitle.innerText = '🛑 HUKUNCI: HOTON KO MURYAR BOGI CE (AI FAKE / SYNTHETIC)';
+            resText.innerText = 'Alamar yatsu 6 ko muryar da ba ta dace ba tana nuna fasahar AI ce ta kirkiri wannan sakon bogi.';
+            resAction.innerText = 'ABIN DA ZAKAI: DAKATA! Kada ka tura wannan hoto ko sako zuwa rukunin WhatsApp.';
+        } else if (isFake) {
+            resBox.className = 'result-box result-fake';
+            resTitle.innerText = '🛑 HUKUNCI: LABARI MAI ALAMAR TAMBAYA (UNVERIFIED RUMOR)';
+            resText.innerText = 'Ba a ambaci sananniyar ma'aikata ko jarida ba, ko kuma sakon yana tilasta tura shi da sauri.';
+            resAction.innerText = 'ABIN DA ZAKAI: DAKATA! Kada ka hanzarta tura shi zuwa ga abokanka.';
+        } else {
+            resBox.className = 'result-box result-real';
+            resTitle.innerText = '✅ HUKUNCI: LABARI INGANNTACCE NE (VERIFIED REAL)';
+            resText.innerText = 'Wannan sanarwa tana da madogara ta gaskiya da madaidaicin shafi daga ma'aikatar.';
+            resAction.innerText = 'ABIN DA ZAKAI: Ana iya amfani da shi cikin amincewa.';
+        }
+    }
+
+    function searchTips() {
+        let input = document.getElementById('searchInput').value.toLowerCase();
+        let cards = document.querySelectorAll('.tip-card');
+        cards.forEach(card => {
+            let text = card.innerText.toLowerCase();
+            card.style.display = text.includes(input) ? 'block' : 'none';
+        });
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt;
+    const installBanner = document.getElementById('installBanner');
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBanner.style.display = 'block';
+    });
+
+    installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBanner.style.display = 'none';
+    });
+
+    // Register Service Worker for Offline Caching
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+    }
+</script>
+
+</body>
+</html>
