@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#003366">
     <meta name="description" content="Gida-Gida AI Safety & Civic Literacy PWA - Offline & Online Verification Tool in Hausa and English for Kusada, Katsina State.">
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     <title>Gida-Gida AI Safety PWA</title>
     <style>
         :root {
@@ -285,17 +285,17 @@
             <button type="button" class="btn-action" onclick="evaluateVerification()">BINCIKA MANI (OFFLINE CHECK)</button>
         </form>
 
+        <div id="resultBox" class="result-box">
+            <h3 id="resultTitle" style="margin-top:0;"></h3>
+            <p id="resultText"></p>
+            <div id="resultAction" style="margin-top:10px; font-weight:bold;"></div>
+        </div>
+
         <div style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0;">
             <h3 style="margin:0 0 6px 0; font-size:0.98rem; color:#003366;">Bincike A Intanet Idan Kana Da Data (Online Fact-Check)</h3>
             <input type="text" id="onlineQuery" class="search-box" placeholder="Rubuta taken labari ko kalma don bincike a yanar gizo...">
             <button type="button" class="btn-online" onclick="searchOnlineFactCheck()">🌐 BINCIKA A YANAR GIZO (ONLINE SEARCH)</button>
             <p id="onlineHint" style="font-size:0.8rem; color:#4A5568; margin-top:6px;"></p>
-        </div>
-
-        <div id="resultBox" class="result-box">
-            <h3 id="resultTitle" style="margin-top:0;"></h3>
-            <p id="resultText"></p>
-            <div id="resultAction" style="margin-top:10px; font-weight:bold;"></div>
         </div>
     </div>
 
@@ -360,11 +360,11 @@
     function updateNetBadge() {
         const badge = document.getElementById('netStatus');
         if (navigator.onLine) {
-            badge.textContent = '🌐 ONLINE (LIVE SEARCH READY)';
-            badge.style.background = '#2B6CB0';
+            badge.textContent = "🌐 ONLINE (LIVE SEARCH READY)";
+            badge.style.background = "#2B6CB0";
         } else {
-            badge.textContent = '📴 OFFLINE MODE (NO DATA)';
-            badge.style.background = '#4A5568';
+            badge.textContent = "📴 OFFLINE MODE (NO DATA)";
+            badge.style.background = "#4A5568";
         }
     }
     window.addEventListener('online', updateNetBadge);
@@ -375,11 +375,11 @@
         const q = document.getElementById('onlineQuery').value.trim();
         const hint = document.getElementById('onlineHint');
         if (!q) {
-            hint.textContent = 'Da fatan za a rubuta kalma ko taken labari tukuna.';
+            hint.textContent = "Da fatan za a rubuta kalma ko taken labari tukuna.";
             return;
         }
         if (!navigator.onLine) {
-            hint.textContent = 'Babu intanet a halin yanzu. Yi amfani da BINCIKA MANI (Offline Check) ko tabbatarwa a shafin Dali'ai.';
+            hint.textContent = "Babu intanet a halin yanzu. Yi amfani da BINCIKA MANI (Offline Check) ko tabbatarwa a shafin Dali'ai.";
             return;
         }
         const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' fact check OR fake news');
@@ -401,9 +401,10 @@
 
         if (!source && !evidence && !urgency) {
             resBox.className = 'result-box result-phishing';
-            resTitle.innerText = '⚠️ SHIGAR DA AMSA / PLEASE SELECT AN OPTION';
-            resText.innerText = 'Zabi akalla amsa guda daya daga tambayoyin sama domin samun gwajin bincike.';
-            resAction.innerText = 'ABIN DA ZAKAI: Shigar da amsa sannan ka danna BINCIKA MANI kuma.';
+            resTitle.innerText = "⚠️ SHIGAR DA AMSA / PLEASE SELECT AN OPTION";
+            resText.innerText = "Zabi akalla amsa guda daya daga tambayoyin sama domin samun gwajin bincike.";
+            resAction.innerText = "ABIN DA ZAKAI: Shigar da amsa sannan ka danna BINCIKA MANI kuma.";
+            resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             return;
         }
 
@@ -418,25 +419,27 @@
 
         if (isPhishing) {
             resBox.className = 'result-box result-phishing';
-            resTitle.innerText = '⚠️ HUKUNCI: YAUDARA CE DA KATAREWA (PHISHING SCAM)';
-            resText.innerText = 'Sakon yana sanye da mahada ta bogi (.xyz) da nufin sace bayananka na sirri ko katin shaida (NIN).';
-            resAction.innerText = 'ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan naka.';
+            resTitle.innerText = "⚠️ HUKUNCI: YAUDARA CE DA KATAREWA (PHISHING SCAM)";
+            resText.innerText = "Sakon yana sanye da mahada ta bogi (.xyz) da nufin sace bayananka na sirri ko katin shaida (NIN).";
+            resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan naka.";
         } else if (isAiFake) {
             resBox.className = 'result-box result-fake';
-            resTitle.innerText = '🛑 HUKUNCI: HOTON KO MURYAR BOGI CE (AI FAKE / SYNTHETIC)';
-            resText.innerText = 'Alamar yatsu 6 ko muryar da ba ta dace ba tana nuna fasahar AI ce ta kirkiri wannan sakon bogi.';
-            resAction.innerText = 'ABIN DA ZAKAI: DAKATA! Kada ka tura wannan hoto ko sako zuwa rukunin WhatsApp.';
+            resTitle.innerText = "🛑 HUKUNCI: HOTON KO MURYAR BOGI CE (AI FAKE / SYNTHETIC)";
+            resText.innerText = "Alamar yatsu 6 ko muryar da ba ta dace ba tana nuna fasahar AI ce ta kirkiri wannan sakon bogi.";
+            resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka tura wannan hoto ko sako zuwa rukunin WhatsApp.";
         } else if (isFake) {
             resBox.className = 'result-box result-fake';
-            resTitle.innerText = '🛑 HUKUNCI: LABARI MAI ALAMAR TAMBAYA (UNVERIFIED RUMOR)';
-            resText.innerText = 'Ba a ambaci sananniyar ma'aikata ko jarida ba, ko kuma sakon yana tilasta tura shi da sauri.';
-            resAction.innerText = 'ABIN DA ZAKAI: DAKATA! Kada ka hanzarta tura shi zuwa ga abokanka.';
+            resTitle.innerText = "🛑 HUKUNCI: LABARI MAI ALAMAR TAMBAYA (UNVERIFIED RUMOR)";
+            resText.innerText = "Ba a ambaci sananniyar ma'aikata ko jarida ba, ko kuma sakon yana tilasta tura shi da sauri.";
+            resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka hanzarta tura shi zuwa ga abokanka.";
         } else {
             resBox.className = 'result-box result-real';
-            resTitle.innerText = '✅ HUKUNCI: LABARI INGANNTACCE NE (VERIFIED REAL)';
-            resText.innerText = 'Wannan sanarwa tana da madogara ta gaskiya da madaidaicin shafi daga ma'aikatar.';
-            resAction.innerText = 'ABIN DA ZAKAI: Ana iya amfani da shi cikin amincewa.';
+            resTitle.innerText = "✅ HUKUNCI: LABARI INGANNTACCE NE (VERIFIED REAL)";
+            resText.innerText = "Wannan sanarwa tana da madogara ta gaskiya da madaidaicin shafi daga ma'aikatar.";
+            resAction.innerText = "ABIN DA ZAKAI: Ana iya amfani da shi cikin amincewa.";
         }
+
+        resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
     function searchTips() {
@@ -448,7 +451,6 @@
         });
     }
 
-    // PWA Install Prompt
     let deferredPrompt;
     const installBanner = document.getElementById('installBanner');
     const installBtn = document.getElementById('installBtn');
@@ -467,7 +469,6 @@
         installBanner.style.display = 'none';
     });
 
-    // Register Service Worker for Offline Caching
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
             navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -476,4 +477,4 @@
 </script>
 
 </body>
-</html>
+            </html>
