@@ -211,6 +211,27 @@
             margin: 0 0 4px 0;
             color: var(--primary);
         }
+        .team-card {
+            background: #F8FAFC;
+            border: 1px solid #CBD5E0;
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 0.87rem;
+        }
+        .team-card strong {
+            color: var(--primary);
+            display: block;
+            font-size: 0.93rem;
+        }
+        .team-role {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 4px;
+        }
         .search-box {
             width: 100%;
             padding: 10px;
@@ -233,7 +254,7 @@
 
 <header>
     <h1>GIDA-GIDA AI SAFETY PWA</h1>
-    <p>Binciken Gaskiyar Labarai & Tsaron AI (Kusada, Katsina State)</p>
+    <p>Binciken Gaskiyar Labarai &amp; Tsaron AI (Kusada, Katsina State)</p>
     <div class="status-row">
         <span class="badge badge-offline">⚡ OFFLINE READY (SERVICE WORKER)</span>
         <span id="netStatus" class="badge badge-net">CHECKING NETWORK...</span>
@@ -301,7 +322,7 @@
 
     <!-- TAB 2: OFFLINE DATABASE -->
     <div id="database" class="tab-content">
-        <h2 style="font-size:1.1rem; margin-top:0;">Dali'an Kariya & Labaran Bogi</h2>
+        <h2 style="font-size:1.1rem; margin-top:0;">Dali'an Kariya &amp; Labaran Bogi</h2>
         <input type="text" id="searchInput" class="search-box" onkeyup="searchTips()" placeholder="Bincika darasi (misali: data, WAEC, hoto, magani)...">
 
         <div id="tipsContainer">
@@ -328,7 +349,7 @@
         </div>
     </div>
 
-    <!-- TAB 3: PRIVACY GUIDE -->
+    <!-- TAB 3: PRIVACY & LEADERSHIP TEAM -->
     <div id="privacy" class="tab-content">
         <h2 style="font-size:1.1rem; margin-top:0;">Dokokin Tsaron Bayanan Sirri</h2>
         <ul style="padding-left:18px; font-size:0.88rem;">
@@ -337,13 +358,39 @@
             <li><strong>Bayanan Gida:</strong> Kada ka wallafa lambar wayar iyaye a fili.</li>
             <li><strong>AI a Karatu:</strong> Yi amfani da AI domin fahimta, amma kada ka kwafi aiki ka ce naka ne.</li>
         </ul>
+
+        <h3 style="font-size:1rem; color:#003366; margin-top:16px; border-top:1px solid #E2E8F0; padding-top:12px;">Kungiyar Jagoranci (Core Leadership Team)</h3>
+
+        <div class="team-card">
+            <strong>Ahmad Sani Kusada</strong>
+            <span class="team-role">Project Lead &amp; Lead Developer</span>
+            Jagoran shirin GAISCLI da manhajar binciken gaskiya, kwararre a fannin kimiya dakin gwaje-gwajen likitanci (BMLS) da lafiyar al'umma.
+        </div>
+
+        <div class="team-card">
+            <strong>Dr. Gaddafi Sani</strong>
+            <span class="team-role">Co-Lead &amp; Research Advisor (Ph.D., Lecturer I, FUDMA)</span>
+            Mataimakin jagora kuma mai ba da shawara kan bincike a Jami'ar Tarayya ta Dutsin-Ma (FUDMA).
+        </div>
+
+        <div class="team-card">
+            <strong>Abdulrahman Nasir Sada</strong>
+            <span class="team-role">ICT Specialist &amp; Software Systems (PhD Student, Computer Science, FUDMA)</span>
+            Kwararre a fasahar sadarwa, tsarin USSD/SMS, da manhajoji don al'ummar karkara; dalibin PhD a fannin Computer Science a FUDMA tare da kwarewa a AI, Machine Learning, Data Science, Cybersecurity, IoT, da shirye-shiryen lafiya na zamani.
+        </div>
+
+        <div class="team-card">
+            <strong>Uzairu Hussaini Bako</strong>
+            <span class="team-role">Field &amp; School Coordination Lead (Kusada LGA)</span>
+            Jagoran gudanarwa a makarantu da al'ummar karamar hukumar Kusada.
+        </div>
     </div>
 
 </div>
 
 <footer>
-    <p>Gida-Gida AI Safety & Civic Literacy Initiative &copy; 2026 | Kusada LGA, Katsina State</p>
-    <p>Sadarwa: Ahmad Sani Kusada (+234 703 671 2004) | Dr. Gaddafi Sani | Uzairu Hussaini Bako</p>
+    <p>Gida-Gida AI Safety &amp; Civic Literacy Initiative &copy; 2026 | Kusada LGA, Katsina State</p>
+    <p>Jagoranci: Ahmad Sani Kusada (+234 703 671 2004) | Dr. Gaddafi Sani | Abdulrahman Nasir Sada | Uzairu Hussaini Bako</p>
 </footer>
 
 <script>
@@ -477,4 +524,4 @@
 </script>
 
 </body>
-            </html>
+</html>
