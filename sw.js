@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gida-gida-pwa-v3';
+const CACHE_NAME = 'gida-gida-pwa-v3.1.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
