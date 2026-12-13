@@ -199,6 +199,63 @@
             border-left: 6px solid var(--warning);
             color: var(--warning);
         }
+        .result-actions-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn-copy {
+            flex: 1;
+            min-width: 150px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-reset {
+            flex: 1;
+            min-width: 130px;
+            background-color: #EDF2F7;
+            color: var(--text);
+            border: 1px solid #CBD5E0;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .copy-feedback {
+            font-size: 0.8rem;
+            margin-top: 6px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        .filter-bar {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+        .filter-btn {
+            padding: 6px 11px;
+            font-size: 0.78rem;
+            font-weight: bold;
+            border-radius: 16px;
+            border: 1px solid #CBD5E0;
+            background: #F8FAFC;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
         .tip-card {
             background: #EDF2F7;
             padding: 12px;
@@ -207,9 +264,40 @@
             border-left: 4px solid var(--secondary);
             font-size: 0.88rem;
         }
-        .tip-card h4 {
-            margin: 0 0 4px 0;
+        .tip-card.verdict-real {
+            border-left-color: var(--success);
+            background: #F0FFF4;
+        }
+        .tip-card.verdict-scam {
+            border-left-color: var(--warning);
+            background: #FFFAF0;
+        }
+        .tip-card.verdict-fake {
+            border-left-color: var(--danger);
+            background: #FFF5F5;
+        }
+        .tip-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #E2E8F0;
             color: var(--primary);
+            margin-bottom: 5px;
+        }
+        .tip-card h4 {
+            margin: 0 0 6px 0;
+            color: var(--primary);
+            font-size: 0.96rem;
+        }
+        .tip-card p {
+            margin: 4px 0;
+        }
+        .en-note {
+            color: #4A5568;
+            font-size: 0.83rem;
+            font-style: italic;
         }
         .team-card {
             background: #F8FAFC;
@@ -238,7 +326,7 @@
             box-sizing: border-box;
             border: 2px solid #CBD5E0;
             border-radius: 6px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             font-size: 0.95rem;
         }
         footer {
@@ -277,30 +365,30 @@
     <!-- TAB 1: VERIFICATION WIZARD -->
     <div id="wizard" class="tab-content active">
         <h2 style="font-size:1.1rem; margin-top:0;">Gwada Sakon WhatsApp / Hoto / Murya</h2>
-        <p style="font-size:0.85rem; color:#4A5568;">Zabi amsoshin da keda bayani a kansu domin samun hukuncin bincike:</p>
+        <p style="font-size:0.85rem; color:#4A5568;">Zabi amsoshin da keda bayani a kansu domin samun hukuncin bincike (Select answers below to check a message):</p>
 
         <form id="verifierForm">
             <div class="wizard-step">
                 <h3>1. MADOGARA (Source Check)</h3>
-                <p>Daga ina sakon ya fito?</p>
-                <label><input type="radio" name="source" value="official"> Daga shafin gwamnati / WAEC / Sanannen gidan jarida.</label>
-                <label><input type="radio" name="source" value="unknown"> An tura shi a matsayin "Forwarded many times" ko daga bakon lamba.</label>
-                <label><input type="radio" name="source" value="social"> Daga rukunin WhatsApp ba tare da sunan marubuci ba.</label>
+                <p>Daga ina sakon ya fito? (Where did the message come from?)</p>
+                <label><input type="radio" name="source" value="official"> Daga shafin gwamnati / WAEC / Sanannen gidan jarida (Official portal or trusted news).</label>
+                <label><input type="radio" name="source" value="unknown"> An tura shi a matsayin "Forwarded many times" ko daga bakon lamba (Unknown number / forwarded).</label>
+                <label><input type="radio" name="source" value="social"> Daga rukunin WhatsApp ba tare da sunan marubuci ba (Unverified group message).</label>
             </div>
 
             <div class="wizard-step">
                 <h3>2. SHAIDA (Evidence Check)</h3>
-                <p>Mene ne siffar labarin ko hoton?</p>
-                <label><input type="radio" name="evidence" value="glitch"> Hoton yana da yatsu 6 / rubutu a bace / muryar bogi (AI Fake).</label>
-                <label><input type="radio" name="evidence" value="link"> Mahada ta bogi (.xyz / .top) mai alkawarin kudi ko data kyauta.</label>
-                <label><input type="radio" name="evidence" value="verified"> Gidajen jarida na gaskiya sun tabbatar da labarin.</label>
+                <p>Mene ne siffar labarin ko hoton? (What are the signs in the image, audio, or link?)</p>
+                <label><input type="radio" name="evidence" value="glitch"> Hoton yana da yatsu 6 / rubutu a bace / muryar bogi (AI deepfake or cloned voice).</label>
+                <label><input type="radio" name="evidence" value="link"> Mahada ta bogi (.xyz / .top) ko neman NIN/BVN don kudi ko data kyauta (Suspicious link or NIN/BVN request).</label>
+                <label><input type="radio" name="evidence" value="verified"> Gidajen jarida na gaskiya sun tabbatar da labarin (Confirmed by credible news outlets).</label>
             </div>
 
             <div class="wizard-step">
                 <h3>3. DAKATA (Urgency Check)</h3>
-                <p>Shin sakon yana tilasta tura shi da sauri?</p>
-                <label><input type="radio" name="urgency" value="high"> E, yana cewa "Tura zuwa rukunai 10 nan take!"</label>
-                <label><input type="radio" name="urgency" value="normal"> A'a, sanarwa ce ta yau da kullum ba tare da barazana ba.</label>
+                <p>Shin sakon yana tilasta tura shi da sauri? (Does it pressure you to share or act immediately?)</p>
+                <label><input type="radio" name="urgency" value="high"> E, yana cewa "Tura zuwa rukunai 10 nan take!" ko "Aika kudi yanzu!" (High urgency / panic).</label>
+                <label><input type="radio" name="urgency" value="normal"> A'a, sanarwa ce ta yau da kullum ba tare da barazana ba (Calm, normal announcement).</label>
             </div>
 
             <button type="button" class="btn-action" onclick="evaluateVerification()">BINCIKA MANI (OFFLINE CHECK)</button>
@@ -310,6 +398,11 @@
             <h3 id="resultTitle" style="margin-top:0;"></h3>
             <p id="resultText"></p>
             <div id="resultAction" style="margin-top:10px; font-weight:bold;"></div>
+            <div class="result-actions-row">
+                <button type="button" class="btn-copy" onclick="copyVerificationResult()">📋 Kwafi Sakamako (Copy Result)</button>
+                <button type="button" class="btn-reset" onclick="resetVerificationForm()">🔄 Sake Sabon Bincike (Reset)</button>
+            </div>
+            <div id="copyFeedback" class="copy-feedback"></div>
         </div>
 
         <div style="margin-top:16px; padding-top:12px; border-top:1px solid #E2E8F0;">
@@ -322,29 +415,80 @@
 
     <!-- TAB 2: OFFLINE DATABASE -->
     <div id="database" class="tab-content">
-        <h2 style="font-size:1.1rem; margin-top:0;">Dali'an Kariya &amp; Labaran Bogi</h2>
-        <input type="text" id="searchInput" class="search-box" onkeyup="searchTips()" placeholder="Bincika darasi (misali: data, WAEC, hoto, magani)...">
+        <h2 style="font-size:1.1rem; margin-top:0;">Dali'an Kariya &amp; Labaran Bogi (Case Library)</h2>
+        <input type="text" id="searchInput" class="search-box" onkeyup="filterAndSearchTips()" placeholder="Bincika darasi (misali: data, WAEC, NIN, murya, magani, kudi)...">
+
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" onclick="setCategoryFilter('all', this)">Duka (All)</button>
+            <button type="button" class="filter-btn" onclick="setCategoryFilter('ai', this)">🤖 AI &amp; Hoto/Murya</button>
+            <button type="button" class="filter-btn" onclick="setCategoryFilter('scam', this)">⚠️ Links &amp; Yaudara</button>
+            <button type="button" class="filter-btn" onclick="setCategoryFilter('rumor', this)">📢 Rumor &amp; Lafiya</button>
+            <button type="button" class="filter-btn" onclick="setCategoryFilter('official', this)">✅ Ilimi / Official</button>
+        </div>
 
         <div id="tipsContainer">
-            <div class="tip-card">
-                <h4>1. Maganin Bogi A Muryar WhatsApp</h4>
-                <p><strong>Matsala:</strong> Muryar da ke cewa ruwan tsami da citta yana maganin zazzabi ba tare da gwajin asibiti ba.</p>
-                <p><strong>Hukunci:</strong> LABARIN BOGI NE. Kada ka tura. Tuntubi asibiti.</p>
+            <div class="tip-card verdict-fake" data-category="rumor">
+                <span class="tip-tag">📢 Rumor &amp; Lafiya / Health Misinformation</span>
+                <h4>1. Maganin Bogi A Muryar WhatsApp (Fake WhatsApp Health Voice Note)</h4>
+                <p><strong>Matsala (Scenario):</strong> Muryar da ke cewa ruwan tsami da citta yana warkar da zazzabi mai tsanani ba tare da gwajin asibiti ba.</p>
+                <p class="en-note">A forwarded voice note claims lemon and ginger cure severe fever without medical testing.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> 🛑 LABARIN BOGI NE. Kada ka tura; tuntubi asibiti ko ma'aikacin lafiya.</p>
             </div>
-            <div class="tip-card">
-                <h4>2. Hotunan Bogi Na AI (Synthetic Laptops)</h4>
-                <p><strong>Matsala:</strong> Hoton dan siyasa yana raba komfuta inda dalibai ke da yatsu 6.</p>
-                <p><strong>Hukunci:</strong> FASAHA TA AI CE TA KIRKIRA. Lura da yatsu 6 ko rubutun bace.</p>
+
+            <div class="tip-card verdict-fake" data-category="ai">
+                <span class="tip-tag">🤖 AI &amp; Hoto / Synthetic Image</span>
+                <h4>2. Hotunan Bogi Na AI (AI-Generated Fake Giveaway Photos)</h4>
+                <p><strong>Matsala (Scenario):</strong> Hoton wani shugaba yana raba komfuta ko kudi inda yatsun dalibai ke da 6 ko rubutun bango a bace.</p>
+                <p class="en-note">An AI-generated image shows a leader distributing laptops, but hands have 6 fingers and background text is distorted.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> 🛑 FASAHA TA AI CE TA KIRKIRA. Duba yatsu, idanu, da rubutun baya kafin ka yarda.</p>
             </div>
-            <div class="tip-card">
+
+            <div class="tip-card verdict-scam" data-category="scam">
+                <span class="tip-tag">⚠️ Links &amp; Yaudara / Phishing Scam</span>
                 <h4>3. Yaudarar Kyautar Data (.xyz Link Scam)</h4>
-                <p><strong>Matsala:</strong> SMS ke cewa "Ma'aikatar Ilimi na raba 50GB data kyauta. Danna freedata.xyz".</p>
-                <p><strong>Hukunci:</strong> YAUDARA CE (PHISHING). Gwamnati ba ta amfani da (.xyz).</p>
+                <p><strong>Matsala (Scenario):</strong> SMS ke cewa "Ma'aikatar Ilimi na raba 50GB data kyauta. Danna freedata.xyz ka tura wa mutane 10".</p>
+                <p class="en-note">An SMS promises 50GB free data via a ".xyz" link and demands forwarding to 10 contacts.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> ⚠️ YAUDARA CE (PHISHING). Ma'aikatun gwamnati na amfani da (.gov.ng), ba (.xyz) ba.</p>
             </div>
-            <div class="tip-card">
-                <h4>4. Jadawalin WAEC (Authentic WAEC Notice)</h4>
-                <p><strong>Matsala:</strong> Sanarwar jadawalin WAEC a shafin (waecdirect.org).</p>
-                <p><strong>Hukunci:</strong> INGANNTACCE NE (REAL). Safe to use.</p>
+
+            <div class="tip-card verdict-real" data-category="official">
+                <span class="tip-tag">✅ Ilimi / Verified Official Notice</span>
+                <h4>4. Jadawalin Jarabawar WAEC (Authentic WAEC Notice)</h4>
+                <p><strong>Matsala (Scenario):</strong> Sanarwar jadawalin WAEC ko sakamako a shafin hukuma (waecdirect.org) wadda gidajen jarida suka tabbatar.</p>
+                <p class="en-note">Official timetable or result update published directly on waecdirect.org and confirmed by verified news media.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> ✅ INGANNTACCE NE (REAL). Ana iya amfani da shi cikin amincewa.</p>
+            </div>
+
+            <div class="tip-card verdict-scam" data-category="scam">
+                <span class="tip-tag">⚠️ Links &amp; Yaudara / Identity Theft</span>
+                <h4>5. Tallafin Kudi Mai Neman NIN da BVN (Fake Grant Asking for NIN/BVN)</h4>
+                <p><strong>Matsala (Scenario):</strong> Sakon tallafin matasa ko manoma da ke neman ka rubuta NIN, BVN, ko PIN na banki a cikin shafin Google Form.</p>
+                <p class="en-note">A viral youth/farmer grant message asks applicants to enter their NIN, BVN, or bank PIN on an unofficial form.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> ⚠️ YAUDARA CE DA SATA. Kada ka taba shigar da BVN, NIN, ko lambar sirri a shafin da ba na gwamnati ba.</p>
+            </div>
+
+            <div class="tip-card verdict-fake" data-category="ai">
+                <span class="tip-tag">🤖 AI &amp; Murya / Voice Cloning</span>
+                <h4>6. Kwaikwayon Muryar Dan Uwa (AI Voice Cloning Money Request)</h4>
+                <p><strong>Matsala (Scenario):</strong> Wani ya kira ko ya turo murya mai kama da muryar dan uwanka daga sabuwar lamba yana neman a tura masa kudi cikin gaggawa.</p>
+                <p class="en-note">A caller or voice note mimics a relative's voice from an unknown number demanding an urgent money transfer.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> 🛑 DAKATA KA TABBATAR. Kira tsohuwar lambar dan uwanka kai tsaye kafin ka tura ko sisin kwabo.</p>
+            </div>
+
+            <div class="tip-card verdict-fake" data-category="rumor">
+                <span class="tip-tag">📢 Rumor &amp; Tsaro / Panic Rumor</span>
+                <h4>7. Jita-Jitar Tsaro Ba Tare Da Tushe Ba (Unverified Security Panic Forward)</h4>
+                <p><strong>Matsala (Scenario):</strong> Sako mai cewa "An rufe dukkan kasuwanni da makarantu gobe, tura wa kowa yanzu!" ba tare da sanarwa daga hukuma ba.</p>
+                <p class="en-note">A panic message claims all markets and schools are closed tomorrow without any official government or security statement.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> 🛑 JITA-JITA CE. Tabbatar da labari daga rediyo na gaskiya ko shugabannin al'umma kafin yada tsoro.</p>
+            </div>
+
+            <div class="tip-card verdict-scam" data-category="scam">
+                <span class="tip-tag">⚠️ Links &amp; Yaudara / Account Hijacking</span>
+                <h4>8. Sace Shafin WhatsApp Ta Lambar OTP (WhatsApp 6-Digit Code Scam)</h4>
+                <p><strong>Matsala (Scenario):</strong> Aboki ko bako ya turo maka sako yana cewa "Na yi kuskuren tura lambar lambobi 6 zuwa wayarka, turo mani ita don Allah".</p>
+                <p class="en-note">Someone asks you to send back a 6-digit SMS verification code they claim was sent to your phone by mistake.</p>
+                <p><strong>Hukunci &amp; Mataki:</strong> ⚠️ SACE SHAFIN WHATSAPP NE. Kada ka bawa kowa lambar OTP mai lambobi 6; sanya Two-Step Verification.</p>
             </div>
         </div>
     </div>
@@ -353,9 +497,9 @@
     <div id="privacy" class="tab-content">
         <h2 style="font-size:1.1rem; margin-top:0;">Dokokin Tsaron Bayanan Sirri</h2>
         <ul style="padding-left:18px; font-size:0.88rem;">
-            <li><strong>Lambar Sirri (Password):</strong> Kada ka bawa kowa lambar sirrinka ko NIN.</li>
+            <li><strong>Lambar Sirri (Password &amp; OTP):</strong> Kada ka bawa kowa lambar sirrinka, OTP, BVN, ko NIN.</li>
             <li><strong>Mahada (Links):</strong> Kada ka danna kowace mahada mai ban tsoro ko garabasa.</li>
-            <li><strong>Bayanan Gida:</strong> Kada ka wallafa lambar wayar iyaye a fili.</li>
+            <li><strong>Bayanan Gida:</strong> Kada ka wallafa lambar wayar iyaye ko adireshi a fili.</li>
             <li><strong>AI a Karatu:</strong> Yi amfani da AI domin fahimta, amma kada ka kwafi aiki ka ce naka ne.</li>
         </ul>
 
@@ -394,6 +538,8 @@
 </footer>
 
 <script>
+    let currentCategory = 'all';
+
     function openTab(tabId) {
         let contents = document.querySelectorAll('.tab-content');
         let buttons = document.querySelectorAll('.tab-btn');
@@ -443,6 +589,7 @@
         let resTitle = document.getElementById('resultTitle');
         let resText = document.getElementById('resultText');
         let resAction = document.getElementById('resultAction');
+        document.getElementById('copyFeedback').innerText = '';
 
         resBox.style.display = 'block';
 
@@ -467,7 +614,7 @@
         if (isPhishing) {
             resBox.className = 'result-box result-phishing';
             resTitle.innerText = "⚠️ HUKUNCI: YAUDARA CE DA KATAREWA (PHISHING SCAM)";
-            resText.innerText = "Sakon yana sanye da mahada ta bogi (.xyz) da nufin sace bayananka na sirri ko katin shaida (NIN).";
+            resText.innerText = "Sakon yana sanye da mahada ta bogi ko neman bayanan sirri (NIN/BVN/OTP) da nufin sace bayananka.";
             resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan naka.";
         } else if (isAiFake) {
             resBox.className = 'result-box result-fake';
@@ -489,12 +636,61 @@
         resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function searchTips() {
-        let input = document.getElementById('searchInput').value.toLowerCase();
+    function copyVerificationResult() {
+        const title = document.getElementById('resultTitle').innerText;
+        const text = document.getElementById('resultText').innerText;
+        const action = document.getElementById('resultAction').innerText;
+        const feedback = document.getElementById('copyFeedback');
+
+        const summary = "🔍 GIDA-GIDA AI SAFETY CHECK\n" + title + "\n" + text + "\n" + action + "\n— Bincika naka kyauta: https://kusada48.github.io/Gida_gida_Pwa/";
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summary).then(() => {
+                feedback.innerText = "✅ An kwafi sakamakon! Za ka iya lika shi (Paste) a WhatsApp.";
+            }).catch(() => {
+                fallbackCopyText(summary, feedback);
+            });
+        } else {
+            fallbackCopyText(summary, feedback);
+        }
+    }
+
+    function fallbackCopyText(text, feedbackEl) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+            document.execCommand('copy');
+            feedbackEl.innerText = "✅ An kwafi sakamakon! Za ka iya lika shi (Paste) a WhatsApp.";
+        } catch (e) {
+            feedbackEl.innerText = "⚠️ Ba a iya kwafa kai tsaye ba—danna rubutun sama ka kwafa.";
+        }
+        document.body.removeChild(temp);
+    }
+
+    function resetVerificationForm() {
+        document.getElementById('verifierForm').reset();
+        document.getElementById('resultBox').style.display = 'none';
+        document.getElementById('copyFeedback').innerText = '';
+    }
+
+    function setCategoryFilter(category, btnEl) {
+        currentCategory = category;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        if (btnEl) btnEl.classList.add('active');
+        filterAndSearchTips();
+    }
+
+    function filterAndSearchTips() {
+        let input = document.getElementById('searchInput').value.toLowerCase().trim();
         let cards = document.querySelectorAll('.tip-card');
         cards.forEach(card => {
             let text = card.innerText.toLowerCase();
-            card.style.display = text.includes(input) ? 'block' : 'none';
+            let cardCat = card.getAttribute('data-category');
+            let matchesCat = (currentCategory === 'all' || cardCat === currentCategory);
+            let matchesText = text.includes(input);
+            card.style.display = (matchesCat && matchesText) ? 'block' : 'none';
         });
     }
 
