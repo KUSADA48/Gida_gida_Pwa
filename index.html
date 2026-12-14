@@ -299,6 +299,33 @@
             font-size: 0.83rem;
             font-style: italic;
         }
+        .emergency-card {
+            background: #FFF5F5;
+            border: 1px solid #FEB2B2;
+            border-left: 4px solid var(--danger);
+            border-radius: 8px;
+            padding: 11px 12px;
+            margin-bottom: 10px;
+            font-size: 0.87rem;
+        }
+        .emergency-card.warn-card {
+            background: #FFFAF0;
+            border-color: #FBD38D;
+            border-left-color: var(--warning);
+        }
+        .emergency-card strong {
+            color: var(--primary);
+            display: block;
+            font-size: 0.93rem;
+            margin-bottom: 4px;
+        }
+        .emergency-card ul {
+            margin: 4px 0 0 0;
+            padding-left: 18px;
+        }
+        .emergency-card li {
+            margin-bottom: 3px;
+        }
         .team-card {
             background: #F8FAFC;
             border: 1px solid #CBD5E0;
@@ -485,7 +512,7 @@
 
             <div class="tip-card verdict-scam" data-category="scam">
                 <span class="tip-tag">⚠️ Links &amp; Yaudara / Account Hijacking</span>
-                <h4>8. Sace Shafin WhatsApp Ta Lambar OTP (WhatsApp 6-Digit Code Scam)</h4>
+                <h4>8. Sace Shafın WhatsApp Ta Lambar OTP (WhatsApp 6-Digit Code Scam)</h4>
                 <p><strong>Matsala (Scenario):</strong> Aboki ko bako ya turo maka sako yana cewa "Na yi kuskuren tura lambar lambobi 6 zuwa wayarka, turo mani ita don Allah".</p>
                 <p class="en-note">Someone asks you to send back a 6-digit SMS verification code they claim was sent to your phone by mistake.</p>
                 <p><strong>Hukunci &amp; Mataki:</strong> ⚠️ SACE SHAFIN WHATSAPP NE. Kada ka bawa kowa lambar OTP mai lambobi 6; sanya Two-Step Verification.</p>
@@ -493,7 +520,7 @@
         </div>
     </div>
 
-    <!-- TAB 3: PRIVACY & LEADERSHIP TEAM -->
+    <!-- TAB 3: PRIVACY, EMERGENCY STEPS & LEADERSHIP TEAM -->
     <div id="privacy" class="tab-content">
         <h2 style="font-size:1.1rem; margin-top:0;">Dokokin Tsaron Bayanan Sirri</h2>
         <ul style="padding-left:18px; font-size:0.88rem;">
@@ -502,6 +529,35 @@
             <li><strong>Bayanan Gida:</strong> Kada ka wallafa lambar wayar iyaye ko adireshi a fili.</li>
             <li><strong>AI a Karatu:</strong> Yi amfani da AI domin fahimta, amma kada ka kwafi aiki ka ce naka ne.</li>
         </ul>
+
+        <h3 style="font-size:1rem; color:#003366; margin-top:16px; border-top:1px solid #E2E8F0; padding-top:12px;">Me Za Ka Yi Idan... (What to Do If...)</h3>
+
+        <div class="emergency-card warn-card">
+            <strong>1. Me Za Ka Yi Idan An Riga An Danna Mahadar Bogi? (Clicked a Suspicious Link)</strong>
+            <ul>
+                <li>Kashe data/intanet a wayarka nan take domin dakatar da duk wani aiko da bayanai.</li>
+                <li>Kada ka rubuta suna, lambar waya, PIN, ko password a shafin da ya bude; rufe shafin (tab) nan take.</li>
+                <li>Duba jerin manhajoji (Apps) a wayarka—idan wani sabon app da ba ka san shi ba ya bayyana, cire shi (uninstall).</li>
+            </ul>
+        </div>
+
+        <div class="emergency-card">
+            <strong>2. Me Za Ka Yi Idan An Bada Lambar Sirri, OTP, BVN ko NIN? (Shared Credentials / IDs)</strong>
+            <ul>
+                <li>Canza password ko PIN na asusun banki, imel, ko shafin sada zumunta nan take.</li>
+                <li>Kunna <strong>Two-Step Verification</strong> (mataki biyu na tsaro) a WhatsApp da sauran asusunka.</li>
+                <li>Idan lambar banki, BVN, ko NIN ce, sanar da banki ko iyaye/malami/jami'in da ya dace ba tare da bata lokaci ba.</li>
+            </ul>
+        </div>
+
+        <div class="emergency-card warn-card">
+            <strong>3. Me Za Ka Yi Idan An Yi Kwaikwayon Hoto/Murya Ko An Yi Barazana? (Impersonation / Abuse)</strong>
+            <ul>
+                <li>Dauki hoton bayanin (screenshot) da lambar wanda ya turo a matsayin shaida kafin a goge.</li>
+                <li>Toshe lambar ko asusun (Block &amp; Report), kuma kada ka biya kudi ko ka shiga jayayya mai zafi.</li>
+                <li>Fada wa iyaye, malami, ko amintaccen babba—ba laifinka ba ne idan an yi maka yaudara ko barazana.</li>
+            </ul>
+        </div>
 
         <h3 style="font-size:1rem; color:#003366; margin-top:16px; border-top:1px solid #E2E8F0; padding-top:12px;">Kungiyar Jagoranci (Core Leadership Team)</h3>
 
@@ -642,7 +698,7 @@
         const action = document.getElementById('resultAction').innerText;
         const feedback = document.getElementById('copyFeedback');
 
-        const summary = "🔍 GIDA-GIDA AI SAFETY CHECK\n" + title + "\n" + text + "\n" + action + "\n— Bincika naka kyauta: https://kusada48.github.io/Gida_gida_Pwa/";
+        const summary = "🔍 GIDA-GIDA AI SAFETY CHECK\n" + title + "\n" + text + "\n" + action + "\n— Bincika naka kyauta: https://kusada48.github.io/Gida_gida_Pwa/\n— Gida-Gida AI Safety & Civic Literacy Initiative (Kusada)";
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(summary).then(() => {
