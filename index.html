@@ -436,8 +436,8 @@
     <!-- TAB 1: VERIFICATION WIZARD -->
     <div id="wizard" class="tab-content active">
         <h2 style="font-size:1.1rem; margin-top:0;">
-            <span class="ha-only">Gwada Sakon WhatsApp / Hoto / Murya</span>
-            <span class="en-only">Check a WhatsApp Message, Image, or Voice Note</span>
+            <span class="ha-only">Gwada Sakon SMS / WhatsApp / Hoto / Murya</span>
+            <span class="en-only">Check an SMS, WhatsApp Message, Image, or Voice Note</span>
         </h2>
         <p style="font-size:0.85rem; color:#4A5568;">
             <span class="ha-only">Zabi amsoshin da ke da bayani a kansu domin samun hukuncin bincike:</span>
@@ -452,17 +452,17 @@
                 </h3>
                 <p>
                     <span class="ha-only">Daga ina sakon ya fito?</span>
-                    <span class="en-only">Where did the message or media come from?</span>
+                    <span class="en-only">Where did the SMS or message come from?</span>
                 </p>
                 <label>
                     <input type="radio" name="source" value="official">
-                    <span class="ha-only">Daga shafin gwamnati / WAEC / Sanannen gidan jarida.</span>
-                    <span class="en-only">From an official government portal, WAEC, or a trusted news outlet.</span>
+                    <span class="ha-only">Daga shafin gwamnati / WAEC / Sanannen banki ko gidan jarida.</span>
+                    <span class="en-only">From an official government portal, WAEC, verified bank, or trusted news outlet.</span>
                 </label>
                 <label>
                     <input type="radio" name="source" value="unknown">
-                    <span class="ha-only">An tura shi a matsayin "Forwarded many times" ko daga bakon lamba.</span>
-                    <span class="en-only">Marked "Forwarded many times" or sent from an unknown phone number.</span>
+                    <span class="ha-only">An tura shi a matsayin "Forwarded many times", bakon lamba, ko bakon sunan SMS (kamar Novproject).</span>
+                    <span class="en-only">Marked "Forwarded many times", unknown phone number, or unfamiliar SMS sender ID (e.g., Novproject).</span>
                 </label>
                 <label>
                     <input type="radio" name="source" value="social">
@@ -477,8 +477,8 @@
                     <span class="en-only">2. EVIDENCE CHECK (Shaida)</span>
                 </h3>
                 <p>
-                    <span class="ha-only">Mene ne siffar labarin ko hoton?</span>
-                    <span class="en-only">What signs appear in the image, voice note, or link?</span>
+                    <span class="ha-only">Mene ne siffar labarin, SMS, ko hoton?</span>
+                    <span class="en-only">What signs appear in the SMS, link, image, or voice note?</span>
                 </p>
                 <label>
                     <input type="radio" name="evidence" value="glitch">
@@ -487,13 +487,13 @@
                 </label>
                 <label>
                     <input type="radio" name="evidence" value="link">
-                    <span class="ha-only">Mahada ta bogi (.xyz / .top) ko neman NIN/BVN don kudi ko data kyauta.</span>
-                    <span class="en-only">Suspicious link (.xyz / .top) or asks for NIN/BVN/OTP for free money or data.</span>
+                    <span class="ha-only">Mahada ta bogi (.xyz / bit.ly), sanarwar kudin banki ta karya, ko neman NIN/BVN/OTP.</span>
+                    <span class="en-only">Suspicious/shortened link (.xyz / bit.ly), fake bank credit alert, or asks for NIN/BVN/OTP.</span>
                 </label>
                 <label>
                     <input type="radio" name="evidence" value="verified">
-                    <span class="ha-only">Gidajen jarida na gaskiya sun tabbatar da labarin.</span>
-                    <span class="en-only">Credible news organizations or official portals have confirmed it.</span>
+                    <span class="ha-only">Gidajen jarida na gaskiya ko manhajar bankinka ta tabbatar da labarin.</span>
+                    <span class="en-only">Credible news outlets or your official bank app have confirmed it.</span>
                 </label>
             </div>
 
@@ -503,18 +503,18 @@
                     <span class="en-only">3. URGENCY CHECK (Dakata)</span>
                 </h3>
                 <p>
-                    <span class="ha-only">Shin sakon yana tilasta tura shi da sauri?</span>
-                    <span class="en-only">Does the message pressure you to forward or act immediately?</span>
+                    <span class="ha-only">Shin sakon yana tilasta tura shi ko danna mahada da sauri?</span>
+                    <span class="en-only">Does the message pressure you to forward, click, or act immediately?</span>
                 </p>
                 <label>
                     <input type="radio" name="urgency" value="high">
-                    <span class="ha-only">E, yana cewa "Tura zuwa rukunai 10 nan take!" ko "Aika kudi yanzu!"</span>
-                    <span class="en-only">Yes, it demands "Forward to 10 groups now!" or "Send money urgently!"</span>
+                    <span class="ha-only">E, yana cewa "Tura zuwa rukunai 10!", "Aika kudi yanzu!", ko "Click to view balance".</span>
+                    <span class="en-only">Yes, it urges "Forward to 10 groups!", "Send money now!", or "Click to view balance".</span>
                 </label>
                 <label>
                     <input type="radio" name="urgency" value="normal">
-                    <span class="ha-only">A'a, sanarwa ce ta yau da kullum ba tare da barazana ba.</span>
-                    <span class="en-only">No, it is a calm, normal notice with no panic or forced forwarding.</span>
+                    <span class="ha-only">A'a, sanarwa ce ta yau da kullum ba tare da barazana ko mahada ba.</span>
+                    <span class="en-only">No, it is a calm, normal notice with no panic or forced link click.</span>
                 </label>
             </div>
 
@@ -561,7 +561,7 @@
             <span class="ha-only">Dalilai: Kariya &amp; Labaran Bogi</span>
             <span class="en-only">Dalilai / Reasons: Offline Proofs &amp; Scam Examples</span>
         </h2>
-        <input type="text" id="searchInput" class="search-box" onkeyup="filterAndSearchTips()" placeholder="Search / Bincika (data, WAEC, NIN, voice, OTP)...">
+        <input type="text" id="searchInput" class="search-box" onkeyup="filterAndSearchTips()" placeholder="Search / Bincika (data, WAEC, NIN, bank, bit.ly, OTP)...">
 
         <div class="filter-bar">
             <button type="button" class="filter-btn active" onclick="setCategoryFilter('all', this)">
@@ -681,6 +681,18 @@
                 <p class="en-only"><strong>Scenario:</strong> Someone asks you to send back a 6-digit SMS verification code they claim was sent to your phone by mistake.</p>
                 <p class="ha-only"><strong>Hukunci &amp; Mataki:</strong> ⚠️ SACE SHAFIN WHATSAPP NE. Kada ka bawa kowa lambar OTP mai lambobi 6; sanya Two-Step Verification.</p>
                 <p class="en-only"><strong>Verdict &amp; Action:</strong> ⚠️ ACCOUNT HIJACK ATTEMPT. Never share any 6-digit SMS OTP code; enable Two-Step Verification.</p>
+            </div>
+
+            <div class="tip-card verdict-scam" data-category="scam">
+                <span class="tip-tag">⚠️ Fake Bank Alert / Phishing Link (bit.ly)</span>
+                <h4>
+                    <span class="ha-only">9. Sanarwar Kudin Banki Ta Karya Mai Mahadar bit.ly</span>
+                    <span class="en-only">9. Fake Bank Credit Alert SMS with bit.ly Link</span>
+                </h4>
+                <p class="ha-only"><strong>Matsala:</strong> SMS daga bakon suna (kamar Novproject) yana cewa "Account: 234**** Received NGN.360,456... Click to view: https://bit.ly/...".</p>
+                <p class="en-only"><strong>Scenario:</strong> An SMS from an unfamiliar sender ID (like Novproject) claims "Account Received NGN 360,456... Click to view: https://bit.ly/...".</p>
+                <p class="ha-only"><strong>Hukunci &amp; Mataki:</strong> ⚠️ SANARWAR BANKI TA KARYA CE. Bankuna ba sa tura mahadar bit.ly don duba kudi; duba manhajar bankinka kai tsaye.</p>
+                <p class="en-only"><strong>Verdict &amp; Action:</strong> ⚠️ FAKE BANK ALERT SCAM. Real banks never ask you to click a bit.ly link to view your balance; check your official bank app or USSD code.</p>
             </div>
         </div>
     </div>
@@ -823,8 +835,8 @@
         }
         if (searchInput) {
             searchInput.placeholder = currentLang === 'en'
-                ? 'Search reasons/proofs (e.g., data, WAEC, NIN, voice, OTP)...'
-                : 'Bincika dalilai (misali: data, WAEC, NIN, murya, kudi)...';
+                ? 'Search reasons/proofs (e.g., data, WAEC, NIN, bank, bit.ly, OTP)...'
+                : 'Bincika dalilai (misali: data, WAEC, NIN, bank, bit.ly, murya)...';
         }
 
         if (document.getElementById('resultBox').style.display === 'block') {
@@ -918,13 +930,13 @@
         if (isPhishing) {
             resBox.className = 'result-box result-phishing';
             if (currentLang === 'en') {
-                resTitle.innerText = "⚠️ VERDICT: PHISHING / CREDENTIAL SCAM";
-                resText.innerText = "This message uses a suspicious link or asks for sensitive details (NIN/BVN/OTP) to steal your information or money.";
-                resAction.innerText = "ACTION: STOP! Do not click the link and never enter your personal details.";
+                resTitle.innerText = "⚠️ VERDICT: PHISHING / FAKE ALERT SCAM";
+                resText.innerText = "This message uses a suspicious/shortened link, mimics a fake bank credit alert, or asks for sensitive details (NIN/BVN/OTP).";
+                resAction.innerText = "ACTION: STOP! Do not click the link and never enter your personal or banking details.";
             } else {
-                resTitle.innerText = "⚠️ HUKUNCI: YAUDARA CE DA KATAREWA (PHISHING SCAM)";
-                resText.innerText = "Sakon yana sanye da mahada ta bogi ko neman bayanan sirri (NIN/BVN/OTP) da nufin sace bayananka.";
-                resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan naka.";
+                resTitle.innerText = "⚠️ HUKUNCI: YAUDARA CE DA KATAREWA (PHISHING / FAKE ALERT)";
+                resText.innerText = "Sakon yana sanye da mahada ta bogi (.xyz / bit.ly), sanarwar kudin banki ta karya, ko neman bayanan sirri (NIN/BVN/OTP).";
+                resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan banki ko naka.";
             }
         } else if (isAiFake) {
             resBox.className = 'result-box result-fake';
