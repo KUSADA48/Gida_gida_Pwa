@@ -344,6 +344,37 @@
         .emergency-card li {
             margin-bottom: 3px;
         }
+        .quiz-box {
+            background: #EBF8FF;
+            border: 1px solid #90CDF4;
+            border-left: 4px solid var(--secondary);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 16px;
+        }
+        .quiz-question {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E0;
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+        .quiz-question p {
+            margin: 0 0 8px 0;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+        .quiz-question label {
+            padding: 7px 10px;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+        }
+        .quiz-feedback-item {
+            font-size: 0.82rem;
+            margin-top: 6px;
+            font-weight: 600;
+        }
         .team-card {
             background: #F8FAFC;
             border: 1px solid #CBD5E0;
@@ -697,7 +728,7 @@
         </div>
     </div>
 
-    <!-- TAB 3: PRIVACY, EMERGENCY STEPS & LEADERSHIP TEAM -->
+    <!-- TAB 3: PRIVACY, EMERGENCY STEPS, STUDENT SELF-CHECK QUIZ & LEADERSHIP TEAM -->
     <div id="privacy" class="tab-content">
         <h2 style="font-size:1.1rem; margin-top:0;">
             <span class="ha-only">Dokokin Tsaron Bayanan Sirri</span>
@@ -772,6 +803,116 @@
             </ul>
         </div>
 
+        <!-- 5-QUESTION STUDENT SELF-CHECK QUIZ -->
+        <div class="quiz-box">
+            <h3 style="font-size:1.02rem; color:#003366; margin:0 0 4px 0;">
+                <span class="ha-only">📝 Gwajin Fahimta Na Dalibai (Tambayoyi 5)</span>
+                <span class="en-only">📝 Student Self-Check Quiz (5 Questions)</span>
+            </h3>
+            <p style="font-size:0.83rem; color:#2D3748; margin:0 0 10px 0;">
+                <span class="ha-only">Gwada kanka bayan koyon darasi (ba ya bukatar intanet):</span>
+                <span class="en-only">Test what you learned in the session (works 100% offline):</span>
+            </p>
+
+            <form id="studentQuizForm">
+                <div class="quiz-question" id="q-block-1">
+                    <p>
+                        <span class="ha-only">1. Ka samu SMS daga bakon suna (Novproject) yana cewa an tura maka N360,456 kuma ka danna mahadar bit.ly don dubawa. Me za ka yi?</span>
+                        <span class="en-only">1. You receive an SMS from an unfamiliar sender ID (Novproject) claiming N360,456 arrived and asking you to click a bit.ly link. What should you do?</span>
+                    </p>
+                    <label><input type="radio" name="q1" value="a">
+                        <span class="ha-only">Danna mahadar bit.ly da sauri don ganin kudin.</span>
+                        <span class="en-only">Click the bit.ly link quickly to check the money.</span>
+                    </label>
+                    <label><input type="radio" name="q1" value="b">
+                        <span class="ha-only">Kada ka danna mahadar; goge sakon ko duba manhajar bankinka kai tsaye.</span>
+                        <span class="en-only">Do not click the link; ignore it and check your official bank app or USSD code directly.</span>
+                    </label>
+                    <div id="q-fb-1" class="quiz-feedback-item"></div>
+                </div>
+
+                <div class="quiz-question" id="q-block-2">
+                    <p>
+                        <span class="ha-only">2. Wace alama ce ke nuna cewa hoto a WhatsApp hoton bogi ne na AI (AI-generated)?</span>
+                        <span class="en-only">2. Which sign indicates that a viral photo on WhatsApp may be AI-generated?</span>
+                    </p>
+                    <label><input type="radio" name="q2" value="a">
+                        <span class="ha-only">Yatsu 6 a hannu daya, idanu marasa daidaito, ko rubutun bango a bace.</span>
+                        <span class="en-only">Six fingers on one hand, distorted eyes, or garbled background text.</span>
+                    </label>
+                    <label><input type="radio" name="q2" value="b">
+                        <span class="ha-only">An tura hoton da safe a rukunin makaranta.</span>
+                        <span class="en-only">The photo was shared in the morning in a school group.</span>
+                    </label>
+                    <div id="q-fb-2" class="quiz-feedback-item"></div>
+                </div>
+
+                <div class="quiz-question" id="q-block-3">
+                    <p>
+                        <span class="ha-only">3. Wani ya ce ya yi kuskuren tura lambar OTP mai lambobi 6 zuwa wayarka kuma yana rokon ka tura masa. Me za ka yi?</span>
+                        <span class="en-only">3. Someone claims they sent a 6-digit SMS OTP code to your phone by mistake and asks you to send it back. What should you do?</span>
+                    </p>
+                    <label><input type="radio" name="q3" value="a">
+                        <span class="ha-only">Tura masa lambar don taimaka masa.</span>
+                        <span class="en-only">Send them the code to be helpful.</span>
+                    </label>
+                    <label><input type="radio" name="q3" value="b">
+                        <span class="ha-only">Kada ka tura wa kowa lambar OTP—yana kokarin sace shafinka na WhatsApp ne.</span>
+                        <span class="en-only">Never share any 6-digit OTP code—they are trying to hijack your WhatsApp account.</span>
+                    </label>
+                    <div id="q-fb-3" class="quiz-feedback-item"></div>
+                </div>
+
+                <div class="quiz-question" id="q-block-4">
+                    <p>
+                        <span class="ha-only">4. Ta yaya za ka tabbatar da sanarwar jadawalin jarabawar WAEC kafin ka yada ta?</span>
+                        <span class="en-only">4. How should you verify a WAEC exam timetable notice before forwarding it?</span>
+                    </p>
+                    <label><input type="radio" name="q4" value="a">
+                        <span class="ha-only">Duba shafin hukuma (waecdirect.org) ko tuntubi hukumar makaranta.</span>
+                        <span class="en-only">Check the official portal (waecdirect.org) or confirm with school authorities.</span>
+                    </label>
+                    <label><input type="radio" name="q4" value="b">
+                        <span class="ha-only">Tura shi zuwa rukunai 10 domin ganin ko mutane za su yarda.</span>
+                        <span class="en-only">Forward it to 10 groups to see if people agree with it.</span>
+                    </label>
+                    <div id="q-fb-4" class="quiz-feedback-item"></div>
+                </div>
+
+                <div class="quiz-question" id="q-block-5">
+                    <p>
+                        <span class="ha-only">5. Bakon lamba ya kira da murya mai kama da ta dan uwanka yana neman a tura masa kudi cikin gaggawa. Mene ne matakin farko?</span>
+                        <span class="en-only">5. An unknown number calls with a voice sounding like your relative demanding an urgent money transfer. What is the first step?</span>
+                    </p>
+                    <label><input type="radio" name="q5" value="a">
+                        <span class="ha-only">Tura kudin nan take kafin lambar ta katse.</span>
+                        <span class="en-only">Send the money immediately before the call drops.</span>
+                    </label>
+                    <label><input type="radio" name="q5" value="b">
+                        <span class="ha-only">Dakata ka kira tsohuwar lambar dan uwanka kai tsaye domin tabbatarwa.</span>
+                        <span class="en-only">Pause and call your relative's known phone number directly to verify.</span>
+                    </label>
+                    <div id="q-fb-5" class="quiz-feedback-item"></div>
+                </div>
+
+                <div class="result-actions-row">
+                    <button type="button" class="btn-action" style="flex:2; margin-top:0;" onclick="gradeStudentQuiz()">
+                        <span class="ha-only">✅ DUBA SAKAMAKON GWAJI</span>
+                        <span class="en-only">✅ CHECK QUIZ SCORE</span>
+                    </button>
+                    <button type="button" class="btn-reset" style="flex:1;" onclick="resetStudentQuiz()">
+                        <span class="ha-only">🔄 Sake Gwaji</span>
+                        <span class="en-only">🔄 Reset Quiz</span>
+                    </button>
+                </div>
+            </form>
+
+            <div id="quizScoreBox" class="result-box" style="margin-top:12px;">
+                <h4 id="quizScoreTitle" style="margin:0 0 4px 0;"></h4>
+                <p id="quizScoreMsg" style="margin:0;"></p>
+            </div>
+        </div>
+
         <h3 style="font-size:1rem; color:#003366; margin-top:16px; border-top:1px solid #E2E8F0; padding-top:12px;">
             <span class="ha-only">Kungiyar Jagoranci (Core Leadership Team)</span>
             <span class="en-only">Core Leadership Team</span>
@@ -841,6 +982,9 @@
 
         if (document.getElementById('resultBox').style.display === 'block') {
             evaluateVerification(false);
+        }
+        if (document.getElementById('quizScoreBox').style.display === 'block') {
+            gradeStudentQuiz(false);
         }
     }
 
@@ -1023,6 +1167,62 @@
         document.getElementById('verifierForm').reset();
         document.getElementById('resultBox').style.display = 'none';
         document.getElementById('copyFeedback').innerText = '';
+    }
+
+    function gradeStudentQuiz(shouldScroll = true) {
+        const answers = { q1: 'b', q2: 'a', q3: 'b', q4: 'a', q5: 'b' };
+        let score = 0;
+
+        for (let i = 1; i <= 5; i++) {
+            const selected = document.querySelector('input[name="q' + i + '"]:checked');
+            const fb = document.getElementById('q-fb-' + i);
+            if (!selected) {
+                fb.style.color = '#DD6B20';
+                fb.innerText = currentLang === 'en' ? '⚠️ Not answered yet.' : '⚠️ Ba a zabi amsa ba.';
+            } else if (selected.value === answers['q' + i]) {
+                score++;
+                fb.style.color = '#276749';
+                fb.innerText = currentLang === 'en' ? '✅ Correct!' : '✅ Daidai ne!';
+            } else {
+                fb.style.color = '#C53030';
+                fb.innerText = currentLang === 'en'
+                    ? '❌ Incorrect—review the safe rule above.'
+                    : '❌ Kuskure ne—duba ka\'idar tsaro a sama.';
+            }
+        }
+
+        const box = document.getElementById('quizScoreBox');
+        const title = document.getElementById('quizScoreTitle');
+        const msg = document.getElementById('quizScoreMsg');
+        box.style.display = 'block';
+
+        if (score >= 4) {
+            box.className = 'result-box result-real';
+            title.innerText = currentLang === 'en'
+                ? '🏆 Score: ' + score + ' / 5 — Digital Safety Champion!'
+                : '🏆 Sakamako: ' + score + ' / 5 — Gwarzon Tsaron AI!';
+            msg.innerText = currentLang === 'en'
+                ? 'Excellent work! You can spot fake alerts, AI fakes, and OTP scams.'
+                : 'Madalla! Ka kware wajen gane sakonnin yaudara, hotunan AI, da satar OTP.';
+        } else {
+            box.className = 'result-box result-phishing';
+            title.innerText = currentLang === 'en'
+                ? '📘 Score: ' + score + ' / 5 — Keep Practicing!'
+                : '📘 Sakamako: ' + score + ' / 5 — Sake Gwada!';
+            msg.innerText = currentLang === 'en'
+                ? 'Review the Dalilai / Reasons tab and try the 5 questions again.'
+                : 'Duba shafin Dalilai sannan ka sake gwada tambayoyin 5.';
+        }
+
+        if (shouldScroll) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function resetStudentQuiz() {
+        document.getElementById('studentQuizForm').reset();
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById('q-fb-' + i).innerText = '';
+        }
+        document.getElementById('quizScoreBox').style.display = 'none';
     }
 
     function setCategoryFilter(category, btnEl) {
