@@ -7,7 +7,7 @@
     <meta name="description" content="Gida-Gida AI Safety & Civic Literacy PWA - Offline & Online Verification Tool in Hausa and English for Kusada, Katsina State.">
     <link rel="manifest" href="manifest.json">
     <link rel="apple-touch-icon" href="icon-192.png">
-    <title>Gida-Gida AI Safety PWA</title>
+    <title>Gida-Gida AI Safety PWA (v3.6.0)</title>
     <style>
         :root {
             --primary: #003366;
@@ -145,6 +145,30 @@
         .tab-content.active {
             display: block;
         }
+        .scanner-card {
+            background: #F0F9FF;
+            border: 1.5px solid #90CDF4;
+            border-left: 5px solid var(--primary);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 16px;
+        }
+        .scanner-card h3 {
+            margin: 0 0 4px 0;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+        .scan-textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 2px solid #CBD5E0;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            resize: vertical;
+            background: #FFFFFF;
+        }
         .wizard-step {
             margin-bottom: 15px;
             padding-bottom: 12px;
@@ -230,8 +254,20 @@
         }
         .btn-copy {
             flex: 1;
-            min-width: 150px;
+            min-width: 140px;
             background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-whatsapp {
+            flex: 1;
+            min-width: 150px;
+            background-color: #15803D;
             color: white;
             border: none;
             padding: 10px 12px;
@@ -242,7 +278,7 @@
         }
         .btn-reset {
             flex: 1;
-            min-width: 130px;
+            min-width: 120px;
             background-color: #EDF2F7;
             color: var(--text);
             border: 1px solid #CBD5E0;
@@ -257,6 +293,15 @@
             margin-top: 6px;
             font-weight: bold;
             color: var(--primary);
+        }
+        .flag-list {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+            font-size: 0.87rem;
+            color: var(--text);
+        }
+        .flag-list li {
+            margin-bottom: 4px;
         }
         .filter-bar {
             display: flex;
@@ -419,7 +464,7 @@
 <body class="lang-ha">
 
 <header>
-    <h1>GIDA-GIDA AI SAFETY PWA</h1>
+    <h1>GIDA-GIDA AI SAFETY PWA (v3.6.0)</h1>
     <p>
         <span class="ha-only">Binciken Gaskiyar Labarai &amp; Tsaron AI (Kusada, Katsina State)</span>
         <span class="en-only">Fact-Checking &amp; AI Safety Verification Tool (Kusada, Katsina State)</span>
@@ -431,7 +476,7 @@
         </div>
     </div>
     <div class="status-row">
-        <span class="badge badge-offline">⚡ OFFLINE READY (SERVICE WORKER)</span>
+        <span class="badge badge-offline">⚡ OFFLINE READY (v3.6.0)</span>
         <span id="netStatus" class="badge badge-net">CHECKING NETWORK...</span>
     </div>
 </header>
@@ -464,8 +509,53 @@
         </button>
     </div>
 
-    <!-- TAB 1: VERIFICATION WIZARD -->
+    <!-- TAB 1: SCANNER + VERIFICATION WIZARD -->
     <div id="wizard" class="tab-content active">
+        <!-- v3.6.0 OFFLINE PASTE & LINK SCANNER -->
+        <div class="scanner-card">
+            <h3>
+                <span class="ha-only">⚡ Bincika Saƙo ko Link Kai Tsaye (Offline Scanner)</span>
+                <span class="en-only">⚡ Paste Message or Link Scanner (Offline)</span>
+            </h3>
+            <p style="margin:0 0 8px 0; font-size:0.84rem; color:#4A5568;">
+                <span class="ha-only">Liƙa saƙon WhatsApp, link (ko da <code>Https://</code> babban harafi), ko rubutun talla domin ganowa ba tare da data ba.</span>
+                <span class="en-only">Paste a WhatsApp forward, group invite link (even capitalized <code>Https://</code>), or job/grant flyer text to check offline.</span>
+            </p>
+            <textarea id="pasteScanInput" class="scan-textarea" rows="4"
+                placeholder="Paste message or link / Liƙa saƙo ko link..."></textarea>
+            <div class="result-actions-row" style="margin-top:8px;">
+                <button type="button" class="btn-copy" onclick="runPasteScanner()">
+                    <span class="ha-only">🔍 Bincika Rubutu / Link</span>
+                    <span class="en-only">🔍 Scan Text / Link</span>
+                </button>
+                <button type="button" class="btn-reset" onclick="loadSampleRemoteScam()">
+                    <span class="ha-only">🧪 Gwada Misalin Aiki</span>
+                    <span class="en-only">🧪 Sample Job Scam</span>
+                </button>
+                <button type="button" class="btn-reset" onclick="clearPasteScanner()">
+                    <span class="ha-only">🗑️ Goge</span>
+                    <span class="en-only">🗑️ Clear</span>
+                </button>
+            </div>
+            <div id="pasteScanResult" class="result-box" style="margin-top:10px;">
+                <h4 id="pasteScanTitle" style="margin:0 0 4px 0;"></h4>
+                <p id="pasteScanText" style="margin:0 0 6px 0;"></p>
+                <div id="pasteScanNorm" style="font-size:0.78rem; color:#2D3748; word-break:break-word;"></div>
+                <ul id="pasteScanFlags" class="flag-list"></ul>
+                <div class="result-actions-row">
+                    <button type="button" class="btn-whatsapp" onclick="shareVerdictWhatsApp('scanner')">
+                        <span class="ha-only">📲 Tura Faɗakarwa a WhatsApp</span>
+                        <span class="en-only">📲 Share Verdict on WhatsApp</span>
+                    </button>
+                    <button type="button" class="btn-copy" onclick="copyScanVerdict()">
+                        <span class="ha-only">📋 Kwafi Faɗakarwa</span>
+                        <span class="en-only">📋 Copy Alert</span>
+                    </button>
+                </div>
+                <div id="pasteScanFeedback" class="copy-feedback"></div>
+            </div>
+        </div>
+
         <h2 style="font-size:1.1rem; margin-top:0;">
             <span class="ha-only">Gwada Sakon SMS / WhatsApp / Hoto / Murya</span>
             <span class="en-only">Check an SMS, WhatsApp Message, Image, or Voice Note</span>
@@ -518,8 +608,8 @@
                 </label>
                 <label>
                     <input type="radio" name="evidence" value="link">
-                    <span class="ha-only">Mahada ta bogi (.xyz / bit.ly), sanarwar kudin banki ta karya, ko neman NIN/BVN/OTP.</span>
-                    <span class="en-only">Suspicious/shortened link (.xyz / bit.ly), fake bank credit alert, or asks for NIN/BVN/OTP.</span>
+                    <span class="ha-only">Mahada ta bogi (.xyz / bit.ly / systeme.io), sanarwar kudin banki ta karya, ko neman NIN/BVN/OTP.</span>
+                    <span class="en-only">Suspicious/shortened/free-funnel link (.xyz / bit.ly / systeme.io), fake bank alert, or asks for NIN/BVN/OTP.</span>
                 </label>
                 <label>
                     <input type="radio" name="evidence" value="verified">
@@ -560,6 +650,10 @@
             <p id="resultText"></p>
             <div id="resultAction" style="margin-top:10px; font-weight:bold;"></div>
             <div class="result-actions-row">
+                <button type="button" class="btn-whatsapp" onclick="shareVerdictWhatsApp('wizard')">
+                    <span class="ha-only">📲 Tura a WhatsApp</span>
+                    <span class="en-only">📲 Share on WhatsApp</span>
+                </button>
                 <button type="button" class="btn-copy" onclick="copyVerificationResult()">
                     <span class="ha-only">📋 Kwafi Sakamako</span>
                     <span class="en-only">📋 Copy Result</span>
@@ -592,7 +686,7 @@
             <span class="ha-only">Dalilai: Kariya &amp; Labaran Bogi</span>
             <span class="en-only">Dalilai / Reasons: Offline Proofs &amp; Scam Examples</span>
         </h2>
-        <input type="text" id="searchInput" class="search-box" onkeyup="filterAndSearchTips()" placeholder="Search / Bincika (data, WAEC, NIN, bank, bit.ly, OTP)...">
+        <input type="text" id="searchInput" class="search-box" onkeyup="filterAndSearchTips()" placeholder="Search / Bincika (data, WAEC, NIN, bank, bit.ly, OTP, systeme.io)...">
 
         <div class="filter-bar">
             <button type="button" class="filter-btn active" onclick="setCategoryFilter('all', this)">
@@ -724,6 +818,18 @@
                 <p class="en-only"><strong>Scenario:</strong> An SMS from an unfamiliar sender ID (like Novproject) claims "Account Received NGN 360,456... Click to view: https://bit.ly/...".</p>
                 <p class="ha-only"><strong>Hukunci &amp; Mataki:</strong> ⚠️ SANARWAR BANKI TA KARYA CE. Bankuna ba sa tura mahadar bit.ly don duba kudi; duba manhajar bankinka kai tsaye.</p>
                 <p class="en-only"><strong>Verdict &amp; Action:</strong> ⚠️ FAKE BANK ALERT SCAM. Real banks never ask you to click a bit.ly link to view your balance; check your official bank app or USSD code.</p>
+            </div>
+
+            <div class="tip-card verdict-scam" data-category="scam">
+                <span class="tip-tag">⚠️ Fake Remote Job / Funnel &amp; WhatsApp Invite</span>
+                <h4>
+                    <span class="ha-only">10. Tayin Aikin Karya ($100/Mako &amp; systeme.io)</span>
+                    <span class="en-only">10. Fake $100/Week Remote Job Flyer (systeme.io + WhatsApp)</span>
+                </h4>
+                <p class="ha-only"><strong>Matsala:</strong> Talla na cewa ana biyan $100 (₦140k–₦150k) a mako kan aikin awanni 2–3 ba tare da ƙwarewa ba, ta hanyar <code>systeme.io</code> da gayyatar rukunin <code>chat.whatsapp.com</code>.</p>
+                <p class="en-only"><strong>Scenario:</strong> A flyer promises $100/week (₦140k–₦150k) for 2–3 hours daily with no experience, routing applicants via a free <code>systeme.io</code> funnel and mass <code>chat.whatsapp.com</code> group invite.</p>
+                <p class="ha-only"><strong>Hukunci &amp; Mataki:</strong> ⚠️ DAMFARAR AIKIN KARYA CE. Kada ka shiga rukunin ko ka biya kuɗin rajista/ID card.</p>
+                <p class="en-only"><strong>Verdict &amp; Action:</strong> ⚠️ RECRUITMENT SCAM FUNNEL. Do not join the group or pay registration, training, or ID card fees.</p>
             </div>
         </div>
     </div>
@@ -950,13 +1056,16 @@
 </div>
 
 <footer>
-    <p>Gida-Gida AI Safety &amp; Civic Literacy Initiative &copy; 2026 | Kusada LGA, Katsina State</p>
+    <p>Gida-Gida AI Safety &amp; Civic Literacy Initiative (v3.6.0) &copy; 2026 | Kusada LGA, Katsina State</p>
     <p>Jagoranci / Leadership: Ahmad Sani Kusada (+234 703 671 2004) | Dr. Gaddafi Sani | Abdulrahman Nasir Sada | Uzairu Hussaini Bako</p>
 </footer>
 
 <script>
+    const GG_PWA_URL = 'https://kusada48.github.io/Gida_gida_Pwa/';
     let currentCategory = 'all';
     let currentLang = localStorage.getItem('gida_gida_lang') || 'ha';
+    let lastScannerShareText = '';
+    let lastWizardShareText = '';
 
     function setLanguage(lang) {
         currentLang = (lang === 'en') ? 'en' : 'ha';
@@ -969,6 +1078,7 @@
 
         const onlineInput = document.getElementById('onlineQuery');
         const searchInput = document.getElementById('searchInput');
+        const pasteInput = document.getElementById('pasteScanInput');
         if (onlineInput) {
             onlineInput.placeholder = currentLang === 'en'
                 ? 'Enter a headline or claim to fact-check online...'
@@ -976,8 +1086,13 @@
         }
         if (searchInput) {
             searchInput.placeholder = currentLang === 'en'
-                ? 'Search reasons/proofs (e.g., data, WAEC, NIN, bank, bit.ly, OTP)...'
-                : 'Bincika dalilai (misali: data, WAEC, NIN, bank, bit.ly, murya)...';
+                ? 'Search reasons/proofs (e.g., data, WAEC, NIN, bank, bit.ly, OTP, systeme.io)...'
+                : 'Bincika dalilai (misali: data, WAEC, NIN, bank, bit.ly, murya, systeme.io)...';
+        }
+        if (pasteInput) {
+            pasteInput.placeholder = currentLang === 'en'
+                ? 'Paste a WhatsApp message, chat.whatsapp.com invite, or remote job flyer...'
+                : 'Liƙa saƙon WhatsApp, link ɗin rukuni, ko tallan aiki/talla...';
         }
 
         if (document.getElementById('resultBox').style.display === 'block') {
@@ -985,6 +1100,9 @@
         }
         if (document.getElementById('quizScoreBox').style.display === 'block') {
             gradeStudentQuiz(false);
+        }
+        if (document.getElementById('pasteScanResult').style.display === 'block' && (pasteInput.value || '').trim()) {
+            runPasteScanner(false);
         }
     }
 
@@ -1012,6 +1130,157 @@
     window.addEventListener('offline', updateNetBadge);
     updateNetBadge();
 
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function normalizeUrlsInText(text) {
+        return text.replace(/https?:\/\/[^\s)]+/gi, url => {
+            const match = url.match(/^(https?:\/\/)([^/?#]+)(.*)$/i);
+            if (!match) return url.toLowerCase();
+            return match[1].toLowerCase() + match[2].toLowerCase() + match[3];
+        });
+    }
+
+    function loadSampleRemoteScam() {
+        document.getElementById('pasteScanInput').value =
+            "🚨 URGENT VACANCY!! @all Fully Remote | Payment is Weekly ($100≈150k). No Experience Needed. https://stratfordremotejobs.systeme.io/ Https://chat.whatsapp.com/Ikod62E6bcLCgWS63mN1u2?s=cl&p=a&iam=2";
+        runPasteScanner(true);
+    }
+
+    function runPasteScanner(shouldScroll = true) {
+        const raw = (document.getElementById('pasteScanInput').value || '').trim();
+        const box = document.getElementById('pasteScanResult');
+        const titleEl = document.getElementById('pasteScanTitle');
+        const textEl = document.getElementById('pasteScanText');
+        const normEl = document.getElementById('pasteScanNorm');
+        const flagsEl = document.getElementById('pasteScanFlags');
+        const fbEl = document.getElementById('pasteScanFeedback');
+        fbEl.innerText = '';
+
+        box.style.display = 'block';
+        if (!raw) {
+            box.className = 'result-box result-phishing';
+            titleEl.innerText = currentLang === 'en' ? '⚠️ Nothing to Scan' : '⚠️ Babu Rubutu';
+            textEl.innerText = currentLang === 'en'
+                ? 'Paste a WhatsApp message, link, or flyer text first.'
+                : 'Da fatan a liƙa saƙon WhatsApp, link, ko rubutun talla tukuna.';
+            normEl.innerText = '';
+            flagsEl.innerHTML = '';
+            lastScannerShareText = '';
+            return;
+        }
+
+        const normalized = normalizeUrlsInText(raw);
+        const lower = normalized.toLowerCase();
+        const flags = [];
+        let score = 0;
+
+        if (lower.includes('chat.whatsapp.com/')) {
+            score += 2;
+            flags.push(currentLang === 'en'
+                ? 'WhatsApp group invite link (chat.whatsapp.com) — verify group name & sender before joining.'
+                : 'Hanyar shiga rukunin WhatsApp (chat.whatsapp.com) — duba sunan rukuni da wanda ya turo kafin shiga.');
+        }
+        if (/(systeme\.io|blogspot\.|wordpress\.com|wixsite\.|bit\.ly|tinyurl\.com|t\.me\/|sites\.google\.com)/i.test(lower)) {
+            score += 3;
+            flags.push(currentLang === 'en'
+                ? 'Free funnel, form, or shortened URL instead of an official organization domain.'
+                : 'Shafin kyauta ko gajeren link (misali systeme.io / bit.ly) ba adireshin hukuma ba.');
+        }
+        if (/(\$\s?\d{2,4}\s?(weekly|daily|monthly)|140,000|150,000|630,000|no experience|ba tare da kwarewa|double your|kyauta)/i.test(lower)) {
+            score += 3;
+            flags.push(currentLang === 'en'
+                ? 'Unrealistic pay, "no experience" job bait, or easy-money promise.'
+                : 'Alkawarin kuɗi mai wahalar gaske ko aiki ba tare da ƙwarewa ba.');
+        }
+        if (/(urgent vacancy|@all|kindly click|join hiring group|kafin a rufe|gaggawa|forward to)/i.test(lower)) {
+            score += 2;
+            flags.push(currentLang === 'en'
+                ? 'Urgency wording or mass tag designed to rush verification.'
+                : 'Gaggawa ko @all domin hana mutane bincike kafin dannawa.');
+        }
+        if (/\b(otp|bvn|nin|pin|password|lambar sirri|registration fee|kudin rajista|id card fee)\b/i.test(lower)) {
+            score += 4;
+            flags.push(currentLang === 'en'
+                ? 'Requests sensitive credentials (OTP/BVN/NIN) or upfront fees.'
+                : 'Neman bayanan sirri (OTP/BVN/NIN) ko kuɗin rajista/ID.');
+        }
+
+        if (score >= 4) {
+            box.className = 'result-box result-fake';
+            titleEl.innerText = currentLang === 'en'
+                ? '🛑 HIGH RISK: LIKELY SCAM / PHISHING FUNNEL'
+                : '🛑 HADARI MAI GIRMA: ANA ZARGIN DAMFARA';
+            textEl.innerText = currentLang === 'en'
+                ? 'Do not join the group, enter credentials, or pay registration/ID fees.'
+                : 'Kada ka shiga rukunin, ka ba da OTP/BVN, ko ka biya kuɗin rajista.';
+        } else if (score >= 2) {
+            box.className = 'result-box result-phishing';
+            titleEl.innerText = currentLang === 'en'
+                ? '⚠️ MEDIUM RISK: VERIFY BEFORE JOINING OR CLICKING'
+                : '⚠️ A YI HANKALI: TABBATAR KAFIN SHIGA';
+            textEl.innerText = currentLang === 'en'
+                ? 'Contains invite or funnel patterns often used in scams—confirm independently.'
+                : 'Yana ɗauke da alamar gayyata ko link ɗin da ake amfani da shi wajen yaudara.';
+        } else {
+            box.className = 'result-box result-real';
+            titleEl.innerText = currentLang === 'en'
+                ? '✅ LOW RISK: NO OBVIOUS SCAM TRIGGERS FOUND'
+                : '✅ BA A GA ALAMAR DAMFARA KAI TSAYE BA';
+            textEl.innerText = currentLang === 'en'
+                ? 'No high-risk keywords matched offline, but always confirm the sender.'
+                : 'Ba a gano kalmomin damfara a rubutun ba, amma ka tabbatar da wanda ya aiko.';
+        }
+
+        const preview = normalized.length > 200 ? normalized.slice(0, 200) + '…' : normalized;
+        normEl.innerHTML = '<strong>Normalized:</strong> <code>' + escapeHtml(preview) + '</code>';
+
+        flagsEl.innerHTML = flags.length
+            ? flags.map(f => '<li>' + escapeHtml(f) + '</li>').join('')
+            : '<li>' + (currentLang === 'en' ? 'No rule matches.' : 'Babu daidaituwa da ka\'idojin haɗari.') + '</li>';
+
+        const topFlags = flags.length ? flags.slice(0, 2).map(f => '• ' + f).join('\n') : '• Verify sender before sharing details.';
+        lastScannerShareText =
+            "🔍 GIDA-GIDA AI SAFETY SCAN (v3.6.0)\n" +
+            titleEl.innerText + "\n" +
+            topFlags + "\n" +
+            (currentLang === 'en' ? "Check free offline: " : "Bincika kyauta: ") + GG_PWA_URL;
+
+        if (shouldScroll) box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function clearPasteScanner() {
+        document.getElementById('pasteScanInput').value = '';
+        document.getElementById('pasteScanResult').style.display = 'none';
+        document.getElementById('pasteScanFeedback').innerText = '';
+        lastScannerShareText = '';
+    }
+
+    function copyScanVerdict() {
+        const fb = document.getElementById('pasteScanFeedback');
+        if (!lastScannerShareText) return;
+        const okMsg = currentLang === 'en' ? '✅ Alert copied!' : '✅ An kwafi faɗakarwar!';
+        copyTextWithFallback(lastScannerShareText, fb, okMsg);
+    }
+
+    function shareVerdictWhatsApp(sourceType) {
+        let text = sourceType === 'scanner' ? lastScannerShareText : lastWizardShareText;
+        if (!text && sourceType === 'wizard') {
+            const title = document.getElementById('resultTitle').innerText;
+            const action = document.getElementById('resultAction').innerText;
+            if (!title) return;
+            text = "🔍 GIDA-GIDA AI SAFETY CHECK\n" + title + "\n" + action + "\n" + GG_PWA_URL;
+        }
+        if (!text) return;
+        const url = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener');
+    }
+
     function searchOnlineFactCheck() {
         const q = document.getElementById('onlineQuery').value.trim();
         const hint = document.getElementById('onlineHint');
@@ -1023,11 +1292,12 @@
         }
         if (!navigator.onLine) {
             hint.textContent = currentLang === 'en'
-                ? "You are currently offline. Use CHECK MESSAGE NOW above or browse the Dalilai / Reasons tab."
-                : "Babu intanet a halin yanzu. Yi amfani da BINCIKA MANI ko tabbatarwa a shafin Dalilai.";
+                ? "You are currently offline. Use the Scanner or CHECK MESSAGE NOW above, or browse Dalilai."
+                : "Babu intanet a halin yanzu. Yi amfani da Scanner ko BINCIKA MANI a sama.";
             return;
         }
-        const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' fact check OR fake news');
+        const normalizedQ = normalizeUrlsInText(q);
+        const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(normalizedQ + ' fact check OR fake news');
         hint.innerHTML = currentLang === 'en'
             ? 'Opening online fact-check: <a href="' + searchUrl + '" target="_blank" rel="noopener">Tap here if it did not open</a>'
             : 'Ana bude bincike a sabon shafi: <a href="' + searchUrl + '" target="_blank" rel="noopener">Danna nan idan bai bude ba</a>';
@@ -1058,6 +1328,7 @@
                 resText.innerText = "Zabi akalla amsa guda daya daga tambayoyin sama domin samun gwajin bincike.";
                 resAction.innerText = "ABIN DA ZAKAI: Shigar da amsa sannan ka danna BINCIKA MANI kuma.";
             }
+            lastWizardShareText = '';
             if (shouldScroll) resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             return;
         }
@@ -1075,11 +1346,11 @@
             resBox.className = 'result-box result-phishing';
             if (currentLang === 'en') {
                 resTitle.innerText = "⚠️ VERDICT: PHISHING / FAKE ALERT SCAM";
-                resText.innerText = "This message uses a suspicious/shortened link, mimics a fake bank credit alert, or asks for sensitive details (NIN/BVN/OTP).";
+                resText.innerText = "This message uses a suspicious, shortened, or free-funnel link, mimics a fake bank alert, or asks for sensitive details (NIN/BVN/OTP).";
                 resAction.innerText = "ACTION: STOP! Do not click the link and never enter your personal or banking details.";
             } else {
                 resTitle.innerText = "⚠️ GARGADI: ANA ZARGIN SAƘON DA YAUDARA NE (PHISHING / SAƘON ƘARYA)";
-                resText.innerText = "Sakon yana sanye da mahada ta bogi (.xyz / bit.ly), sanarwar kudin banki ta karya, ko neman bayanan sirri (NIN/BVN/OTP).";
+                resText.innerText = "Sakon yana sanye da mahada ta bogi (.xyz / bit.ly / systeme.io), sanarwar kudin banki ta karya, ko neman bayanan sirri (NIN/BVN/OTP).";
                 resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan banki ko naka.";
             }
         } else if (isAiFake) {
@@ -1117,34 +1388,34 @@
             }
         }
 
+        const ctaLine = currentLang === 'en'
+            ? "— Check yours free: " + GG_PWA_URL
+            : "— Bincika naka kyauta: " + GG_PWA_URL;
+        lastWizardShareText = "🔍 GIDA-GIDA AI SAFETY CHECK\n" + resTitle.innerText + "\n" + resText.innerText + "\n" + resAction.innerText + "\n" + ctaLine;
+
         if (shouldScroll) resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
+    function copyTextWithFallback(text, feedbackEl, okMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                feedbackEl.innerText = okMsg;
+            }).catch(() => {
+                fallbackCopyText(text, feedbackEl, okMsg);
+            });
+        } else {
+            fallbackCopyText(text, feedbackEl, okMsg);
+        }
+    }
+
     function copyVerificationResult() {
-        const title = document.getElementById('resultTitle').innerText;
-        const text = document.getElementById('resultText').innerText;
-        const action = document.getElementById('resultAction').innerText;
         const feedback = document.getElementById('copyFeedback');
-
-        const ctaLine = currentLang === 'en'
-            ? "— Check yours free: https://kusada48.github.io/Gida_gida_Pwa/"
-            : "— Bincika naka kyauta: https://kusada48.github.io/Gida_gida_Pwa/";
-
-        const summary = "🔍 GIDA-GIDA AI SAFETY CHECK\n" + title + "\n" + text + "\n" + action + "\n" + ctaLine + "\n— Gida-Gida AI Safety & Civic Literacy Initiative (Kusada)";
-
+        if (!lastWizardShareText) return;
+        const summary = lastWizardShareText + "\n— Gida-Gida AI Safety & Civic Literacy Initiative (Kusada)";
         const okMsg = currentLang === 'en'
             ? "✅ Result copied! You can now paste it into WhatsApp."
             : "✅ An kwafi sakamakon! Za ka iya lika shi (Paste) a WhatsApp.";
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(summary).then(() => {
-                feedback.innerText = okMsg;
-            }).catch(() => {
-                fallbackCopyText(summary, feedback, okMsg);
-            });
-        } else {
-            fallbackCopyText(summary, feedback, okMsg);
-        }
+        copyTextWithFallback(summary, feedback, okMsg);
     }
 
     function fallbackCopyText(text, feedbackEl, okMsg) {
@@ -1167,6 +1438,7 @@
         document.getElementById('verifierForm').reset();
         document.getElementById('resultBox').style.display = 'none';
         document.getElementById('copyFeedback').innerText = '';
+        lastWizardShareText = '';
     }
 
     function gradeStudentQuiz(shouldScroll = true) {
