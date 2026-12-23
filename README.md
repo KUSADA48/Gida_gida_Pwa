@@ -3,11 +3,11 @@
 An offline-first, bilingual (**Hausa | English**) Progressive Web App designed to help secondary school students, teachers, and rural community members in **Kusada Local Government Area, Katsina State, Nigeria** verify suspicious messages, spot AI-generated media and scams, follow data-privacy safety steps, and test their understanding offline.
 
 **Live App:** https://kusada48.github.io/Gida_gida_Pwa/  
-**Current Version:** `v3.5.0`
+**Current Version:** `v3.6.0`
 
 ---
 
-## Key Features (`v3.5.0`)
+## Key Features (`v3.6.0`)
 
 * **Bilingual Switcher (`🌐 Hausa | 🌐 English`):** Instant language switching across the interface, persisted locally via `localStorage`.
 * **Offline-First Service Worker (`sw.js`):** Caches core files so users can verify messages, browse examples, and take the quiz in low-connectivity or zero-data environments.
