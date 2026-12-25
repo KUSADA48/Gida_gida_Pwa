@@ -518,8 +518,8 @@
                 <span class="en-only">⚡ Paste Message or Link Scanner (Offline)</span>
             </h3>
             <p style="margin:0 0 8px 0; font-size:0.84rem; color:#4A5568;">
-                <span class="ha-only">Liƙa saƙon WhatsApp, link (ko da <code>Https://</code> babban harafi), ko rubutun talla domin ganowa ba tare da data ba.</span>
-                <span class="en-only">Paste a WhatsApp forward, group invite link (even capitalized <code>Https://</code>), or job/grant flyer text to check offline.</span>
+                <span class="ha-only">Liƙa saƙon WhatsApp, SMS mai gajeren link (kamar <code>b2h.to</code> / <code>bit.ly</code>), ko rubutun talla domin ganowa ba tare da data ba.</span>
+                <span class="en-only">Paste a WhatsApp forward, SMS with shortened link (like <code>b2h.to</code> / <code>bit.ly</code>), or job/promo flyer text to check offline.</span>
             </p>
             <textarea id="pasteScanInput" class="scan-textarea" rows="4"
                 placeholder="Paste message or link / Liƙa saƙo ko link..."></textarea>
@@ -608,8 +608,8 @@
                 </label>
                 <label>
                     <input type="radio" name="evidence" value="link">
-                    <span class="ha-only">Mahada ta bogi (.xyz / bit.ly / systeme.io), sanarwar kudin banki ta karya, ko neman NIN/BVN/OTP.</span>
-                    <span class="en-only">Suspicious/shortened/free-funnel link (.xyz / bit.ly / systeme.io), fake bank alert, or asks for NIN/BVN/OTP.</span>
+                    <span class="ha-only">Mahada ta bogi (.xyz / bit.ly / b2h.to / systeme.io), sanarwar banki ta karya, ko neman NIN/BVN/OTP.</span>
+                    <span class="en-only">Suspicious/shortened/free-funnel link (.xyz / bit.ly / b2h.to / systeme.io), fake bank alert, or asks for NIN/BVN/OTP.</span>
                 </label>
                 <label>
                     <input type="radio" name="evidence" value="verified">
@@ -629,8 +629,8 @@
                 </p>
                 <label>
                     <input type="radio" name="urgency" value="high">
-                    <span class="ha-only">E, yana cewa "Tura zuwa rukunai 10!", "Aika kudi yanzu!", ko "Click to view balance".</span>
-                    <span class="en-only">Yes, it urges "Forward to 10 groups!", "Send money now!", or "Click to view balance".</span>
+                    <span class="ha-only">E, yana cewa "Tura zuwa rukunai 10!", "Claim it now!", ko "Click to view balance".</span>
+                    <span class="en-only">Yes, it urges "Forward to 10 groups!", "Claim it now!", or "Click to view balance".</span>
                 </label>
                 <label>
                     <input type="radio" name="urgency" value="normal">
@@ -1091,8 +1091,8 @@
         }
         if (pasteInput) {
             pasteInput.placeholder = currentLang === 'en'
-                ? 'Paste a WhatsApp message, chat.whatsapp.com invite, or remote job flyer...'
-                : 'Liƙa saƙon WhatsApp, link ɗin rukuni, ko tallan aiki/talla...';
+                ? 'Paste a WhatsApp message, SMS with short link (b2h.to), or job/promo flyer...'
+                : 'Liƙa saƙon WhatsApp, SMS mai gajeren link (b2h.to), ko tallan aiki/kyauta...';
         }
 
         if (document.getElementById('resultBox').style.display === 'block') {
@@ -1186,17 +1186,23 @@
                 ? 'WhatsApp group invite link (chat.whatsapp.com) — verify group name & sender before joining.'
                 : 'Hanyar shiga rukunin WhatsApp (chat.whatsapp.com) — duba sunan rukuni da wanda ya turo kafin shiga.');
         }
-        if (/(systeme\.io|blogspot\.|wordpress\.com|wixsite\.|bit\.ly|tinyurl\.com|t\.me\/|sites\.google\.com)/i.test(lower)) {
+        if (/(systeme\.io|blogspot\.|wordpress\.com|wixsite\.|bit\.ly|tinyurl\.com|b2h\.to|rb\.gy|cutt\.ly|shorturl\.at|ow\.ly|is\.gd|t\.me\/|sites\.google\.com)/i.test(lower)) {
             score += 3;
             flags.push(currentLang === 'en'
-                ? 'Free funnel, form, or shortened URL instead of an official organization domain.'
-                : 'Shafin kyauta ko gajeren link (misali systeme.io / bit.ly) ba adireshin hukuma ba.');
+                ? 'Shortened redirect or free funnel URL hides the real destination domain.'
+                : 'Gajeren link ko shafin kyauta na ɓoye ainihin inda zai kai ka.');
         }
         if (/(\$\s?\d{2,4}\s?(weekly|daily|monthly)|140,000|150,000|630,000|no experience|ba tare da kwarewa|double your|kyauta)/i.test(lower)) {
             score += 3;
             flags.push(currentLang === 'en'
                 ? 'Unrealistic pay, "no experience" job bait, or easy-money promise.'
                 : 'Alkawarin kuɗi mai wahalar gaske ko aiki ba tare da ƙwarewa ba.');
+        }
+        if (/(exclusive.*offer|claim it now|don't miss|dont miss|ngn\s?\d|₦\s?\d|bonus|free spin|airdrop|win now|congratulations)/i.test(lower)) {
+            score += 2;
+            flags.push(currentLang === 'en'
+                ? 'Unsolicited cash/bonus offer pushing immediate claims.'
+                : 'Tayin kuɗi ko kyauta da ba a nema ba yana matsawa a karɓa yanzu.');
         }
         if (/(urgent vacancy|@all|kindly click|join hiring group|kafin a rufe|gaggawa|forward to)/i.test(lower)) {
             score += 2;
@@ -1217,16 +1223,16 @@
                 ? '🛑 HIGH RISK: LIKELY SCAM / PHISHING FUNNEL'
                 : '🛑 HADARI MAI GIRMA: ANA ZARGIN DAMFARA';
             textEl.innerText = currentLang === 'en'
-                ? 'Do not join the group, enter credentials, or pay registration/ID fees.'
-                : 'Kada ka shiga rukunin, ka ba da OTP/BVN, ko ka biya kuɗin rajista.';
+                ? 'Do not click the link, join the group, enter credentials, or pay fees.'
+                : 'Kada ka danna link ɗin, ka shiga rukunin, ka ba da OTP/BVN, ko ka biya kuɗi.';
         } else if (score >= 2) {
             box.className = 'result-box result-phishing';
             titleEl.innerText = currentLang === 'en'
                 ? '⚠️ MEDIUM RISK: VERIFY BEFORE JOINING OR CLICKING'
-                : '⚠️ A YI HANKALI: TABBATAR KAFIN SHIGA';
+                : '⚠️ A YI HANKALI: TABBATAR KAFIN SHIGA KO DANNAWA';
             textEl.innerText = currentLang === 'en'
-                ? 'Contains invite or funnel patterns often used in scams—confirm independently.'
-                : 'Yana ɗauke da alamar gayyata ko link ɗin da ake amfani da shi wajen yaudara.';
+                ? 'Contains shortened links, promo lures, or invite patterns often used in scams.'
+                : 'Yana ɗauke da gajeren link, tayin kyauta, ko gayyatar da ake amfani da ita wajen yaudara.';
         } else {
             box.className = 'result-box result-real';
             titleEl.innerText = currentLang === 'en'
@@ -1296,11 +1302,19 @@
                 : "Babu intanet a halin yanzu. Yi amfani da Scanner ko BINCIKA MANI a sama.";
             return;
         }
-        const normalizedQ = normalizeUrlsInText(q);
-        const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(normalizedQ + ' fact check OR fake news');
+        const cleanedKeywords = q
+            .replace(/https?:\/\/[^\s]+/gi, '')
+            .replace(/[^\w\s₦-]/g, ' ')
+            .trim()
+            .split(/\s+/)
+            .slice(0, 6)
+            .join(' ');
+
+        const finalQuery = cleanedKeywords || q;
+        const searchUrl = 'https://www.google.com/search?q=' + encodeURIComponent(finalQuery + ' scam OR fact check');
         hint.innerHTML = currentLang === 'en'
-            ? 'Opening online fact-check: <a href="' + searchUrl + '" target="_blank" rel="noopener">Tap here if it did not open</a>'
-            : 'Ana bude bincike a sabon shafi: <a href="' + searchUrl + '" target="_blank" rel="noopener">Danna nan idan bai bude ba</a>';
+            ? 'Searching keywords "' + escapeHtml(finalQuery) + '": <a href="' + searchUrl + '" target="_blank" rel="noopener">Tap here if it did not open</a>'
+            : 'Ana bincika kalmomi "' + escapeHtml(finalQuery) + '": <a href="' + searchUrl + '" target="_blank" rel="noopener">Danna nan idan bai bude ba</a>';
         window.open(searchUrl, '_blank', 'noopener');
     }
 
@@ -1350,7 +1364,7 @@
                 resAction.innerText = "ACTION: STOP! Do not click the link and never enter your personal or banking details.";
             } else {
                 resTitle.innerText = "⚠️ GARGADI: ANA ZARGIN SAƘON DA YAUDARA NE (PHISHING / SAƘON ƘARYA)";
-                resText.innerText = "Sakon yana sanye da mahada ta bogi (.xyz / bit.ly / systeme.io), sanarwar kudin banki ta karya, ko neman bayanan sirri (NIN/BVN/OTP).";
+                resText.innerText = "Sakon yana sanye da mahada ta bogi (.xyz / bit.ly / b2h.to / systeme.io), sanarwar banki ta karya, ko neman bayanan sirri (NIN/BVN/OTP).";
                 resAction.innerText = "ABIN DA ZAKAI: DAKATA! Kada ka danna mahadar, kuma kada ka shigar da bayanan banki ko naka.";
             }
         } else if (isAiFake) {
